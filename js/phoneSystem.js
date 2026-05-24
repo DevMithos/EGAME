@@ -19,197 +19,189 @@ const PhoneSystem = (() => {
   // Each entry: { day, hour, minLevel, from, text, photo?, playerReplies? }
 
   const SARAH_EVANS_CHAT = [
-    // Day 1 — Professional
-    { day:1, hour:9,  minLevel:0, from:'evans', text:'Good morning. Quarterly file by 9 as discussed.' },
-    { day:1, hour:9,  minLevel:0, from:'sarah', text:'Already done. Sent to your inbox.' },
-    { day:1, hour:9,  minLevel:0, from:'evans', text:'Efficient as always.' },
+    { day:1, hour:9,  minLevel:0, from:'evans', text:'Günaydın. Çeyreklik dosya 9\'da masamda olsun.' },
+    { day:1, hour:9,  minLevel:0, from:'sarah', text:'Hazır. Gelen kutuna gönderdim.' },
+    { day:1, hour:9,  minLevel:0, from:'evans', text:'Her zamanki gibi verimlisin.' },
 
-    // Day 2 — Warmer
-    { day:2, hour:13, minLevel:0, from:'evans', text:'Lunch? The Italian place on 5th.' },
-    { day:2, hour:13, minLevel:0, from:'sarah', text:'I brought lunch from home actually.' },
-    { day:2, hour:13, minLevel:0, from:'evans', text:'Bring it. We can eat in my office.' },
-    { day:2, hour:13, minLevel:0, from:'sarah', text:'...okay.' },
+    { day:2, hour:13, minLevel:0, from:'evans', text:'Öğle yemeği? 5. Cadde\'deki İtalyan.' },
+    { day:2, hour:13, minLevel:0, from:'sarah', text:'Aslında evden getirdim.' },
+    { day:2, hour:13, minLevel:0, from:'evans', text:'Getir. Ofisimde yeriz.' },
+    { day:2, hour:13, minLevel:0, from:'sarah', text:'...tamam.' },
 
-    // Day 3 — Flirtatious
-    { day:3, hour:18, minLevel:1, from:'evans', text:'You looked incredible today. That blouse.' },
-    { day:3, hour:18, minLevel:1, from:'sarah', text:'Stop it 😊' },
-    { day:3, hour:18, minLevel:1, from:'evans', text:'I mean it. You know I do.' },
-    { day:3, hour:19, minLevel:1, from:'sarah', text:'I have to go. Dinner.' },
-    { day:3, hour:19, minLevel:1, from:'evans', text:'With him?' },
-    { day:3, hour:19, minLevel:1, from:'sarah', text:'...yes.' },
-    { day:3, hour:19, minLevel:1, from:'evans', text:'Think of me.', playerAlert:'Sarah took 8 minutes to reply to this.' },
+    { day:3, hour:18, minLevel:1, from:'evans', text:'Bugün inanılmaz görünüyordun. O bluz...' },
+    { day:3, hour:18, minLevel:1, from:'sarah', text:'Yeter artık 😊' },
+    { day:3, hour:18, minLevel:1, from:'evans', text:'Ciddiyim. Biliyorsun.' },
+    { day:3, hour:19, minLevel:1, from:'sarah', text:'Gitmem lazım. Akşam yemeği.' },
+    { day:3, hour:19, minLevel:1, from:'evans', text:'Onunla mı?' },
+    { day:3, hour:19, minLevel:1, from:'sarah', text:'...evet.' },
+    { day:3, hour:19, minLevel:1, from:'evans', text:'Beni düşün.', playerAlert:'Sarah bu mesaja 8 dakika sonra cevap verdi.' },
 
-    // Day 4 — First step
-    { day:4, hour:21, minLevel:1, from:'evans', text:'I keep thinking about you.' },
-    { day:4, hour:21, minLevel:1, from:'sarah', text:'Richard... we can\'t do this.' },
-    { day:4, hour:21, minLevel:1, from:'evans', text:'Can\'t or won\'t?' },
-    { day:4, hour:22, minLevel:1, from:'sarah', text:'Don\'t make this harder than it already is.' },
-    { day:4, hour:22, minLevel:1, from:'evans', text:'Stay late tomorrow. We need to talk.' },
-    { day:4, hour:22, minLevel:1, from:'sarah', text:'I\'ll see what I can do.' },
+    { day:4, hour:21, minLevel:1, from:'evans', text:'Seni düşünmekten kendimi alamıyorum.' },
+    { day:4, hour:21, minLevel:1, from:'sarah', text:'Richard... yapamayız.' },
+    { day:4, hour:21, minLevel:1, from:'evans', text:'Yapamayız mı, yoksa istemiyor musun?' },
+    { day:4, hour:22, minLevel:1, from:'sarah', text:'Zaten yeterince zor. Daha da zorlaştırma.' },
+    { day:4, hour:22, minLevel:1, from:'evans', text:'Yarın geç kal. Konuşmamız lazım.' },
+    { day:4, hour:22, minLevel:1, from:'sarah', text:'Bakarım.' },
 
-    // Day 5+ — Escalation
-    { day:5, hour:11, minLevel:2, from:'evans', text:'I\'m glad you stayed last night.' },
-    { day:5, hour:11, minLevel:2, from:'sarah', text:'Me too.' },
-    { day:5, hour:11, minLevel:2, from:'evans', text:'You were amazing.', photo:'blurred_1' },
-    { day:5, hour:11, minLevel:2, from:'sarah', text:'Delete that 😳' },
-    { day:5, hour:11, minLevel:2, from:'evans', text:'Never.' },
+    { day:5, hour:11, minLevel:2, from:'evans', text:'Dün gece kaldığın için mutluyum.' },
+    { day:5, hour:11, minLevel:2, from:'sarah', text:'Ben de.' },
+    { day:5, hour:11, minLevel:2, from:'evans', text:'Harikaydın.', photo:'blurred_1' },
+    { day:5, hour:11, minLevel:2, from:'sarah', text:'Onu sil 😳' },
+    { day:5, hour:11, minLevel:2, from:'evans', text:'Asla.' },
 
-    { day:6, hour:19, minLevel:2, from:'evans', text:'Is he home?' },
-    { day:6, hour:19, minLevel:2, from:'sarah', text:'Yes. Watching TV.' },
-    { day:6, hour:19, minLevel:2, from:'evans', text:'Thinking about you.' },
-    { day:6, hour:19, minLevel:2, from:'sarah', text:'Stop. I feel guilty enough.' },
-    { day:6, hour:19, minLevel:2, from:'evans', text:'Guilt means you\'re still fighting it. Let go.' },
-    { day:6, hour:20, minLevel:2, from:'sarah', text:'Goodnight Richard.' },
-    { day:6, hour:20, minLevel:2, from:'evans', text:'Goodnight. See you tomorrow. Don\'t be late 😈' },
+    { day:6, hour:19, minLevel:2, from:'evans', text:'Evde mi?' },
+    { day:6, hour:19, minLevel:2, from:'sarah', text:'Evet. TV izliyor.' },
+    { day:6, hour:19, minLevel:2, from:'evans', text:'Seni düşünüyorum.' },
+    { day:6, hour:19, minLevel:2, from:'sarah', text:'Dur. Zaten yeterince suçluyum.' },
+    { day:6, hour:19, minLevel:2, from:'evans', text:'Suçluluk hâlâ direndiğin anlamına gelir. Bırak gitsin.' },
+    { day:6, hour:20, minLevel:2, from:'sarah', text:'İyi geceler Richard.' },
+    { day:6, hour:20, minLevel:2, from:'evans', text:'İyi geceler. Yarın görüşürüz. Geç kalma 😈' },
 
-    // Level 3+
-    { day:8, hour:12, minLevel:3, from:'sarah', text:'I keep thinking about last night.' },
-    { day:8, hour:12, minLevel:3, from:'evans', text:'And?' },
-    { day:8, hour:12, minLevel:3, from:'sarah', text:'And I want more.' },
-    { day:8, hour:12, minLevel:3, from:'evans', text:'Then come to my office. Now.', playerAlert:'Sarah left her desk for 90 minutes.' },
+    { day:8, hour:12, minLevel:3, from:'sarah', text:'Dün geceyi düşünüp duruyorum.' },
+    { day:8, hour:12, minLevel:3, from:'evans', text:'Ve?' },
+    { day:8, hour:12, minLevel:3, from:'sarah', text:'Ve daha fazlasını istiyorum.' },
+    { day:8, hour:12, minLevel:3, from:'evans', text:'O zaman ofisime gel. Şimdi.', playerAlert:'Sarah masasını 90 dakika boş bıraktı.' },
 
-    { day:9, hour:21, minLevel:3, from:'evans', text:'How does he not know?' },
-    { day:9, hour:21, minLevel:3, from:'sarah', text:'He trusts me. He\'s always trusted me.' },
-    { day:9, hour:21, minLevel:3, from:'evans', text:'Good.' },
-    { day:9, hour:21, minLevel:3, from:'sarah', text:'Don\'t say it like that.' },
-    { day:9, hour:21, minLevel:3, from:'evans', text:'I\'ll say whatever I want. You\'re mine now.' },
-    { day:9, hour:22, minLevel:3, from:'sarah', text:'...yes.' },
+    { day:9, hour:21, minLevel:3, from:'evans', text:'Nasıl bilmiyor?' },
+    { day:9, hour:21, minLevel:3, from:'sarah', text:'Bana güveniyor. Hep güvendi.' },
+    { day:9, hour:21, minLevel:3, from:'evans', text:'Güzel.' },
+    { day:9, hour:21, minLevel:3, from:'sarah', text:'Öyle söyleme.' },
+    { day:9, hour:21, minLevel:3, from:'evans', text:'Ne istersem onu söylerim. Artık benimsin.' },
+    { day:9, hour:22, minLevel:3, from:'sarah', text:'...evet.' },
 
-    // Level 4+
-    { day:12, hour:8, minLevel:4, from:'evans', text:'Don\'t bother with the suit today. Casual Friday.' },
-    { day:12, hour:9, minLevel:4, from:'sarah', text:'It\'s Tuesday.' },
-    { day:12, hour:9, minLevel:4, from:'evans', text:'In my office it\'s whatever I say it is.' },
+    { day:12, hour:8, minLevel:4, from:'evans', text:'Bugün takım elbise giyme. Casual Friday.' },
+    { day:12, hour:9, minLevel:4, from:'sarah', text:'Salı.' },
+    { day:12, hour:9, minLevel:4, from:'evans', text:'Benim ofisimde gün ne dersem odur.', photo:'blurred_2' },
     { day:12, hour:9, minLevel:4, from:'sarah', text:'😏' },
 
-    // Level 5+ - openly dominant
-    { day:13, hour:7, minLevel:5, from:'evans', text:'I\'ve been thinking about you.' },
-    { day:13, hour:7, minLevel:5, from:'sarah', text:'Since when?' },
-    { day:13, hour:7, minLevel:5, from:'evans', text:'Since you walked out of here last night.' },
-    { day:13, hour:8, minLevel:5, from:'sarah', text:'I\'m in the elevator.' },
-    { day:13, hour:8, minLevel:5, from:'evans', text:'I know. I\'m watching the camera feed.' },
+    { day:13, hour:7, minLevel:5, from:'evans', text:'Seni düşünüyordum.' },
+    { day:13, hour:7, minLevel:5, from:'sarah', text:'Ne zamandan beri?' },
+    { day:13, hour:7, minLevel:5, from:'evans', text:'Dün gece buradan çıktığından beri.' },
+    { day:13, hour:8, minLevel:5, from:'sarah', text:'Asansördeyim.' },
+    { day:13, hour:8, minLevel:5, from:'evans', text:'Biliyorum. Kamera kaydını izliyorum.' },
     { day:13, hour:8, minLevel:5, from:'sarah', text:'Richard.' },
-    { day:13, hour:8, minLevel:5, from:'evans', text:'Come straight up. Don\'t stop at your desk.', playerAlert:'Sarah bypassed her floor and went directly to the 11th.' },
+    { day:13, hour:8, minLevel:5, from:'evans', text:'Direkt yukarı gel. Masanda durma.', playerAlert:'Sarah katını atlayıp 11. kata gitti.' },
 
-    { day:15, hour:22, minLevel:5, from:'sarah', text:'He asked me something tonight.' },
-    { day:15, hour:22, minLevel:5, from:'evans', text:'And?' },
-    { day:15, hour:22, minLevel:5, from:'sarah', text:'I didn\'t lie. Not exactly.' },
-    { day:15, hour:22, minLevel:5, from:'evans', text:'You\'re getting better at this.' },
-    { day:15, hour:22, minLevel:5, from:'sarah', text:'Is that a good thing?' },
-    { day:15, hour:23, minLevel:5, from:'evans', text:'For us? Yes.', playerAlert:'Message sent at 11:04 PM. She was home.' },
-    { day:12, hour:8, minLevel:4, from:'sarah', text:'It\'s Tuesday.' },
-    { day:12, hour:8, minLevel:4, from:'evans', text:'In my office it\'s whatever I say it is.', photo:'blurred_2' },
-    { day:12, hour:8, minLevel:4, from:'sarah', text:'😏' },
+    { day:15, hour:22, minLevel:5, from:'sarah', text:'Bu gece bana bir şey sordu.' },
+    { day:15, hour:22, minLevel:5, from:'evans', text:'Ne dedi?' },
+    { day:15, hour:22, minLevel:5, from:'sarah', text:'Yalan söylemedim. Tam olarak değil.' },
+    { day:15, hour:22, minLevel:5, from:'evans', text:'Bundan iyisin.' },
+    { day:15, hour:22, minLevel:5, from:'sarah', text:'Bu iyi bir şey mi?' },
+    { day:15, hour:23, minLevel:5, from:'evans', text:'Bizim için mi? Evet.', playerAlert:'Mesaj 23:04\'te gönderildi. Evdeydi.' },
   ];
 
   // ── SARAH → PLAYER messages (she texts him too) ──────────────────────────
 
   const CLAIRE_CHAT = [
-    { day:10, hour:14, from:'other', text:'Mr. [name] — I was wondering when someone would finally reach out. Are you able to meet? Not by phone. In person.' },
-    { day:11, hour:9,  from:'player_sent', text:'Yes. When and where?' },
-    { day:11, hour:11, from:'other', text:'Thursday. The Meridian Cafe on 5th. 1pm. Come alone.' },
-    { day:13, hour:19, from:'other', text:'I hope the meeting was useful.' },
-    { day:13, hour:19, from:'player_sent', text:'More than you know.' },
-    { day:13, hour:19, from:'other', text:'Be careful with him. He is very good at making men feel like they have won.' },
+    { day:10, hour:14, from:'other', text:'Bay [name] — biri sonunda yazdı. Yüz yüze görüşebilir misiniz? Telefonda değil.' },
+    { day:11, hour:9,  from:'player_sent', text:'Evet. Ne zaman, nerede?' },
+    { day:11, hour:11, from:'other', text:'Perşembe. 5. Cadde Meridian Kafe. 13:00. Yalnız gelin.' },
+    { day:13, hour:19, from:'other', text:'Umarım görüşme faydalı oldu.' },
+    { day:13, hour:19, from:'player_sent', text:'Düşündüğünden fazla.' },
+    { day:13, hour:19, from:'other', text:'Ona dikkat edin. Erkekleri kazandığını hissettirmekte çok iyidir.' },
   ];
 
   const SARAH_PLAYER_CHAT = [
-    { day:1,  hour:19, from:'sarah', text:'Home in 20. Want anything?' },
+    { day:1,  hour:19, from:'sarah', text:'20 dakikaya evdeyim. Bir şey ister misin?' },
     { day:1,  hour:19, playerReplies:[
-        { label:'Nothing, thanks.', text:'Nothing, thanks.', reward:{} },
-        { label:'"Where are you?"', text:'Where are you coming from?', reward:{alpha:1} },
+        { label:'Hayır, teşekkürler.', text:'Hayır, teşekkürler.', reward:{} },
+        { label:'"Nereden geliyorsun?"', text:'Nereden geliyorsun?', reward:{alpha:1} },
       ]
     },
-    { day:2,  hour:20, from:'sarah', text:'Working late. Don\'t wait up ❤' },
+    { day:2,  hour:20, from:'sarah', text:'Geç kalacağım. Bekleme ❤' },
     { day:2,  hour:20, playerReplies:[
-        { label:'Ok', text:'Okay.', reward:{cuck:2} },
-        { label:'"How late exactly?"', text:'How late? It\'s already 8.', reward:{alpha:2} },
+        { label:'Tamam', text:'Tamam.', reward:{cuck:2} },
+        { label:'"Ne kadar geç?"', text:'Ne kadar geç? Saat sekiz oldu.', reward:{alpha:2} },
       ]
     },
-    { day:3,  hour:12, from:'sarah', text:'Lunch meeting. Back at 2. Can you take in the dry cleaning?' },
+    { day:3,  hour:12, from:'sarah', text:'Öğle toplantısı. 14:00\'te dönerim. Kuru temizlemeyi alır mısın?' },
     { day:3,  hour:12, playerReplies:[
-        { label:'"Sure."', text:'Sure.', reward:{} },
-        { label:'"Who\'s the meeting with?"', text:'Who\'s the meeting with?', reward:{alpha:1} },
+        { label:'"Olur."', text:'Olur.', reward:{} },
+        { label:'"Kiminle toplantı?"', text:'Kiminle toplantı?', reward:{alpha:1} },
       ]
     },
-    { day:4,  hour:21, from:'sarah', text:'Going for drinks with Kendra. Late tonight maybe.' },
+    { day:4,  hour:21, from:'sarah', text:'Kendra ile bir şeyler içeceğim. Geç olabilirim.' },
     { day:4,  hour:21, playerReplies:[
-        { label:'"Be safe."', text:'Be safe.', reward:{cuck:3} },
-        { label:'"Who\'s Kendra?"', text:'Who\'s Kendra exactly? You\'ve never mentioned her.', reward:{alpha:3} },
+        { label:'"Dikkatli ol."', text:'Dikkatli ol.', reward:{cuck:3} },
+        { label:'"Kendra kim?"', text:'Kendra kim? Hiç bahsetmedin.', reward:{alpha:3} },
       ]
     },
-    { day:7,  hour:23, from:'sarah', text:'Don\'t wait up. 😘' },
+    { day:7,  hour:23, from:'sarah', text:'Bekleme. 😘' },
     { day:7,  hour:23, playerReplies:[
         { label:'...', text:'...', reward:{cuck:4} },
-        { label:'"Call me."', text:'Call me right now.', reward:{alpha:4} },
+        { label:'"Beni ara."', text:'Beni hemen ara.', reward:{alpha:4} },
       ]
     },
   ];
 
-  // ── MIKE (COLLEAGUE) messages ─────────────────────────────────────────────
+  // ── MIKE (Mesut) mesajları ────────────────────────────────────────────────
   const MIKE_CHAT = [
-    { day:2, hour:14, from:'mike', text:'Hey, you doing okay? You seemed off today.' },
+    { day:2, hour:14, from:'mike', text:'Selam, iyi misin? Bugün bir tuhaf görünüyordun.' },
     { day:2, hour:14, playerReplies:[
-        { label:'"I\'m fine."', text:'I\'m fine. Just tired.', reward:{} },
-        { label:'"Not really."', text:'Not really. Something\'s going on with Sarah.', reward:{intelligence:1} },
+        { label:'"İyiyim."', text:'İyiyim. Sadece yorgunum.', reward:{} },
+        { label:'"Pek değil."', text:'Pek değil. Elif\'le bir şeyler oluyor.', reward:{intelligence:1} },
       ]
     },
-    { day:5, hour:15, from:'mike', text:'Saw your wife with Evans at the Italian place on 5th. Thought you knew.' },
+    { day:5, hour:15, from:'mike', text:'Eşini Evans\'la 5. Cadde\'deki İtalyan\'da gördüm. Biliyordun sanırım.' },
     { day:5, hour:15, playerReplies:[
-        { label:'"Work lunch."', text:'Yeah, it\'s a work thing.', reward:{cuck:2} },
-        { label:'"When?"', text:'What time was this? What did they look like?', reward:{alpha:2, intelligence:1} },
+        { label:'"İş yemeği."', text:'Evet, iş yemeği.', reward:{cuck:2} },
+        { label:'"Ne zaman?"', text:'Ne zaman? Nasıl görünüyorlardı?', reward:{alpha:2, intelligence:1} },
       ]
     },
-    { day:8, hour:16, from:'mike', text:'Evans promoted Sarah to senior secretary. Big pay bump apparently. HR is talking.' },
+    { day:8, hour:16, from:'mike', text:'Evans Elif\'i kıdemli sekreter yaptı. Maaş artışı varmış. HR konuşuyor.' },
     { day:8, hour:16, playerReplies:[
-        { label:'"Good for her."', text:'Good for her, I guess.', reward:{cuck:3} },
-        { label:'"How long has this been going on?"', text:'Mike, be straight with me. How long?', reward:{alpha:3} },
+        { label:'"Onun için iyi."', text:'Onun için iyi sanırım.', reward:{cuck:3} },
+        { label:'"Ne zamandır?"', text:'Mesut, dürüst ol. Ne zamandır sürüyor?', reward:{alpha:3} },
       ]
     },
-    { day:10, hour:12, from:'mike', text:'I don\'t want to be the one to say this but... you deserve to know. Evans\' office, this morning, before 8. I walked past. The blinds were drawn.' },
-    { day:10, hour:12, from:'mike', text:'I\'m sorry man.' },
+    { day:10, hour:12, from:'mike', text:'Bunu söylemek istemezdim ama... hak ediyorsun. Evans\'ın ofisi, bu sabah 8\'den önce. Jaluziler inikti.' },
+    { day:10, hour:12, from:'mike', text:'Üzgünüm dostum.' },
     { day:10, hour:12, playerReplies:[
-        { label:'"I know."', text:'I know. I\'ve known for a while.', reward:{alpha:2} },
-        { label:'"Thanks."', text:'Thanks for telling me.', reward:{intelligence:2} },
+        { label:'"Biliyorum."', text:'Biliyorum. Bir süredir biliyorum.', reward:{alpha:2} },
+        { label:'"Teşekkürler."', text:'Söylediğin için teşekkürler.', reward:{intelligence:2} },
       ]
     },
-    { day:12, hour:16, from:'mike', text:'Evans invited you to drinks Friday. I heard him on the phone.' },
-    { day:12, hour:16, from:'mike', text:'Be careful. He does nothing without a reason.' },
+    { day:12, hour:16, from:'mike', text:'Evans seni Cuma içkiye çağırmış. Telefonda duydum.' },
+    { day:12, hour:16, from:'mike', text:'Dikkatli ol. Hiçbir şeyi sebepsiz yapmaz.' },
     { day:12, hour:16, playerReplies:[
-        { label:'"I know what I\'m doing."', text:'I know what I\'m doing.', reward:{alpha:2} },
-        { label:'"What would you do?"', text:'What would you do in my position?', reward:{intelligence:1} },
+        { label:'"Ne yaptığımı biliyorum."', text:'Ne yaptığımı biliyorum.', reward:{alpha:2} },
+        { label:'"Sen ne yapardın?"', text:'Benim yerimde sen ne yapardın?', reward:{intelligence:1} },
       ]
     },
-    { day:14, hour:18, from:'mike', text:'She came in today with a new necklace.' },
-    { day:14, hour:18, from:'mike', text:'Half the office noticed. Nobody said anything.' },
+    { day:14, hour:18, from:'mike', text:'Bugün yeni bir kolyeyle geldi.' },
+    { day:14, hour:18, from:'mike', text:'Yarı ofis fark etti. Kimse bir şey demedi.' },
     { day:14, hour:18, playerReplies:[
-        { label:'"I\'m handling it."', text:'I\'m handling it.', reward:{alpha:1} },
+        { label:'"Hallediyorum."', text:'Hallediyorum.', reward:{alpha:1} },
         { label:'"..."', text:'...', reward:{cuck:2} },
-      ]
-    },
-    { day:10, hour:12, playerReplies:[
-        { label:'"I know."', text:'I know. I\'ve known for a while.', reward:{alpha:2} },
-        { label:'"Thanks."', text:'Thanks for telling me.', reward:{intelligence:2} },
       ]
     },
   ];
 
   // ── SOCIAL MEDIA APP — "Prestige" (Instagram-like) ────────────────────────
   const SARAH_POSTS = [
-    { day:1, minLevel:0, photo:null, emoji:'😊', caption:'Beautiful Monday morning! Coffee first, then everything else. ☕', likes:24, time:'08:32' },
-    { day:2, minLevel:0, photo:null, emoji:'💼', caption:'Late lunch. Meridian has the best view in the city. #WorkLife', likes:31, time:'13:45' },
-    { day:4, minLevel:1, photo:null, emoji:'🥂', caption:'Team dinner was amazing. So grateful for this company 💕', likes:47, time:'21:15', tagged:'@MeridianCapital' },
-    { day:5, minLevel:1, photo:'sarah_happy', caption:'Good things are happening 😌✨', likes:62, time:'18:02' },
-    { day:7, minLevel:2, photo:null, emoji:'🌸', caption:'When someone makes you feel seen.', likes:89, time:'22:40', comment:'Someone commented: "Who is he?? 😍"' },
-    { day:9, minLevel:2, photo:'sarah_suspicious', caption:'Dressed up for no reason 💋', likes:114, time:'19:30' },
-    { day:11, minLevel:3, photo:null, emoji:'🔥', caption:'Some weeks change you. This was one of them.', likes:143, time:'23:12' },
+    { day:1, minLevel:0, photo:null, emoji:'😊', caption:'Güzel bir Pazartesi! Önce kahve, sonra gerisi. ☕', likes:24, time:'08:32' },
+    { day:2, minLevel:0, photo:null, emoji:'💼', caption:'Geç öğle yemeği. Meridian\'ın manzarası efsane. #İşHayatı', likes:31, time:'13:45' },
+    { day:4, minLevel:1, photo:null, emoji:'🥂', caption:'Ekip yemeği harikaydı. Bu şirkete minnettarım 💕', likes:47, time:'21:15', tagged:'@MeridianCapital' },
+    { day:5, minLevel:1, photo:'sarah_happy', caption:'Güzel şeyler oluyor 😌✨', likes:62, time:'18:02' },
+    { day:7, minLevel:2, photo:null, emoji:'🌸', caption:'Birinin seni gördüğünü hissettirdiği anlar.', likes:89, time:'22:40', comment:'Yorum: "Kim bu?? 😍"' },
+    { day:9, minLevel:2, photo:'sarah_suspicious', caption:'Sebepsiz yere süslendim 💋', likes:114, time:'19:30' },
+    { day:11, minLevel:3, photo:null, emoji:'🔥', caption:'Bazı haftalar seni değiştirir. Bu da öyleydi.', likes:143, time:'23:12' },
+  ];
+
+  /** Velvet — OnlyFans benzeri abonelik içerikleri (placeholder görseller) */
+  const VELVET_POSTS = [
+    { day:6, minLevel:2, tier:'free', photo:null, emoji:'🌙', title:'Gece modu', caption:'Uyumadan önce küçük bir sürpriz... yakında 💋', price:0 },
+    { day:8, minLevel:2, tier:'paid', photo:'sarah_happy', title:'Ofis sonrası', caption:'Kapı kilitli. Sadece aboneler.', price:9, lockedText:'Yozlaşma 22+ ve abonelik gerekli' },
+    { day:10, minLevel:3, tier:'paid', photo:'sarah_suspicious', title:'Evans\'ın favorisi', caption:'«Bunu kimseye gösterme» dedi. Ben gösteriyorum.', price:15 },
+    { day:12, minLevel:4, tier:'vip', photo:'sarah_happy', title:'VIP — canlı kayıt', caption:'Ofis masası. 14 dakika. [Video yakında]', price:29, lockedText:'Yozlaşma 52+ gerekli' },
   ];
 
   // ── GALLERY — unlockable photos player has "found" ────────────────────────
   const GALLERY_ITEMS = [
-    { id:'hotel_keycard', label:'Meridian Hotel keycard', type:'item',  unlocked:()=>GameState.getFlag('foundKeycard'),    img:null, desc:'Room 1147. Date: 3 weeks ago.' },
-    { id:'pi_photo_1',    label:'P.I. Photo — Wednesday',type:'photo', unlocked:()=>GameState.getFlag('hasPIReport'),     img:'sarah_neutral',    desc:'11:43 AM. Meridian Hotel lobby. Together.' },
-    { id:'pi_photo_2',    label:'P.I. Photo — Thursday', type:'photo', unlocked:()=>GameState.getFlag('hasPIReport'),     img:'sarah_suspicious', desc:'7:18 PM. His apartment building.' },
-    { id:'phone_screen_1',label:'Screenshot — Evans chat',type:'photo',unlocked:()=>GameState.getCounter('officeEncounters')>=3, img:'sarah_happy', desc:'Saved from her phone.' },
+    { id:'hotel_keycard', label:'Meridian otel kartı', type:'item',  unlocked:()=>GameState.getFlag('foundKeycard'),    img:null, desc:'Oda 1147. Tarih: 3 hafta önce.' },
+    { id:'pi_photo_1',    label:'Özel dedektif — Çarşamba',type:'photo', unlocked:()=>GameState.getFlag('hasPIReport'),     img:'sarah_neutral',    desc:'11:43. Meridian otel lobisi. Birlikte.' },
+    { id:'pi_photo_2',    label:'Özel dedektif — Perşembe', type:'photo', unlocked:()=>GameState.getFlag('hasPIReport'),     img:'sarah_suspicious', desc:'19:18. Onun apartman binası.' },
+    { id:'phone_screen_1',label:'Ekran görüntüsü — Evans sohbeti',type:'photo',unlocked:()=>GameState.getCounter('officeEncounters')>=3, img:'sarah_happy', desc:'Telefonundan kaydedildi.' },
   ];
 
   // ── BUILD MODAL ───────────────────────────────────────────────────────────
@@ -226,16 +218,17 @@ const PhoneSystem = (() => {
           <span>🔋 84%</span>
         </div>
         <div id="phone-top-bar">
-          <span id="phone-screen-title">Messages</span>
+          <span id="phone-screen-title">Mesajlar</span>
           <button id="phone-close-btn">✕</button>
         </div>
         <div id="phone-body"></div>
         <div id="phone-nav">
-          <button class="pnav-btn active" data-app="messages"><span class="pnav-ico">💬</span><span class="pnav-lbl">Messages</span></button>
+          <button class="pnav-btn active" data-app="messages"><span class="pnav-ico">💬</span><span class="pnav-lbl">Mesaj</span></button>
           <button class="pnav-btn" data-app="social"><span class="pnav-ico">📸</span><span class="pnav-lbl">Prestige</span></button>
-          <button class="pnav-btn" data-app="gallery"><span class="pnav-ico">🗂</span><span class="pnav-lbl">Evidence</span></button>
-          <button class="pnav-btn" data-app="research"><span class="pnav-ico">🔍</span><span class="pnav-lbl">Search</span></button>
-          <button class="pnav-btn" data-app="bank"><span class="pnav-ico">💰</span><span class="pnav-lbl">Bank</span></button>
+          <button class="pnav-btn" data-app="velvet"><span class="pnav-ico">🔞</span><span class="pnav-lbl">Velvet</span></button>
+          <button class="pnav-btn" data-app="gallery"><span class="pnav-ico">🗂</span><span class="pnav-lbl">Kanıt</span></button>
+          <button class="pnav-btn" data-app="research"><span class="pnav-ico">🔍</span><span class="pnav-lbl">Ara</span></button>
+          <button class="pnav-btn" data-app="bank"><span class="pnav-ico">💰</span><span class="pnav-lbl">Banka</span></button>
         </div>
       </div>
     `;
@@ -243,6 +236,9 @@ const PhoneSystem = (() => {
     document.getElementById('phone-close-btn', modal)?.addEventListener('click', hide);
     document.body.appendChild(modal);
     document.getElementById('phone-close-btn')?.addEventListener('click', hide);
+    modal.querySelectorAll('.pnav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchApp(btn.dataset.app));
+    });
   };
 
   // ── SHOW / HIDE ────────────────────────────────────────────────────────────
@@ -279,7 +275,7 @@ const PhoneSystem = (() => {
   const switchApp = (app) => {
     _currentApp = app;
     document.querySelectorAll('.pnav-btn').forEach(b => b.classList.toggle('active', b.dataset.app===app));
-    const title = { messages:'Messages', social:'Prestige', gallery:'Evidence', research:'Search', bank:'Bank' };
+    const title = { messages:'Mesajlar', social:'Prestige', velvet:'Velvet', gallery:'Kanıt', research:'Araştır', bank:'Banka' };
     const titleEl = document.getElementById('phone-screen-title');
     if (titleEl) titleEl.textContent = title[app] || app;
     const body = document.getElementById('phone-body');
@@ -287,6 +283,7 @@ const PhoneSystem = (() => {
     switch(app) {
       case 'messages': renderMessages(body); break;
       case 'social':   renderSocial(body);   break;
+      case 'velvet':   renderVelvet(body);   break;
       case 'gallery':  renderGallery(body);  break;
       case 'research': renderResearch(body); break;
       case 'bank':     renderBank(body);     break;
@@ -311,32 +308,32 @@ const PhoneSystem = (() => {
     const wName  = GameState.get('wife.name');
 
     const threads = [
-      { key:'sarah_player', contact:`${wName} (Wife)`, avatar:'sarah_avatar',
+      { key:'sarah_player', contact:`${wName} (Eş)`, avatar:'sarah_avatar',
         unread:!_readThreads.sarah_player,
         preview: (() => {
           const msgs = getAvailableMessages(SARAH_PLAYER_CHAT).filter(m=>m.from);
-          return msgs.length ? msgs[msgs.length-1].text.substring(0,35)+'...' : 'No messages yet';
+          return msgs.length ? msgs[msgs.length-1].text.substring(0,35)+'...' : 'Henüz mesaj yok';
         })(), locked: false },
       { key:'evans', contact:'Richard Evans', avatar:'boss_avatar',
         unread:!_readThreads.evans && found,
         preview: found
           ? (() => {
               const msgs = getAvailableMessages(SARAH_EVANS_CHAT);
-              return msgs.length ? `"${msgs[msgs.length-1].text.substring(0,32)}..."` : 'No messages';
+              return msgs.length ? `"${msgs[msgs.length-1].text.substring(0,32)}..."` : 'Mesaj yok';
             })()
-          : '🔒 Locked — find her phone',
+          : '🔒 Kilitli — telefonu bul',
         locked: !found },
       { key:'claire', contact:'Claire Novak', avatar:'colleague_avatar',
         unread: GameState.getFlag('clairePlotUnlocked') && !_readThreads.claire,
         preview: GameState.getFlag('clairePlotUnlocked')
-          ? '"Are you able to meet? Not by phone. In person."'
-          : '🔒 Alpha route only',
+          ? '"Yüz yüze görüşebilir misiniz?"'
+          : '🔒 Sadece alfa rotası',
         locked: !GameState.getFlag('clairePlotUnlocked') },
-    { key:'mike', contact:'Mike (Work)', avatar:'colleague_avatar',
+    { key:'mike', contact:'Mike (İş)', avatar:'colleague_avatar',
         unread:!_readThreads.mike,
         preview: (() => {
           const msgs = getAvailableMessages(MIKE_CHAT).filter(m=>m.from);
-          return msgs.length ? msgs[msgs.length-1].text.substring(0,35)+'...' : 'No messages yet';
+          return msgs.length ? msgs[msgs.length-1].text.substring(0,35)+'...' : 'Henüz mesaj yok';
         })(), locked: false },
     ];
 
@@ -363,8 +360,16 @@ const PhoneSystem = (() => {
 
   const openThread = (body, key) => {
     const wName  = GameState.get('wife.name');
-    const pName  = GameState.get('player.name');
     let thread, contactName, contactAvatar;
+
+    if (key==='evans' && !GameState.getFlag('phone_hacked_evans')) {
+      GameState.setFlag('phone_hacked_evans', true);
+      GameState.addStat('wife', 'corruption', 5);
+      GameState.addStat('player', 'cuck', 3);
+      if (typeof UIRenderer !== 'undefined') {
+        UIRenderer.notify('Telefon', 'Evans ↔ eş sohbetini okudun. Yozlaşma arttı.');
+      }
+    }
 
     if (key==='sarah_player') {
       thread      = getAvailableMessages(SARAH_PLAYER_CHAT);
@@ -382,7 +387,7 @@ const PhoneSystem = (() => {
         <button class="thread-back" data-action="back-to-messages">◀</button>
         <img class="thread-av-img" src="assets/chars/${contactAvatar}.jpg" onerror="this.style.display='none'" alt="">
         <span class="thread-name">${contactName}</span>
-        <span class="thread-status">${key==='evans'?'📵 Hacked':'Online'}</span>
+        <span class="thread-status">${key==='evans'?'📵 Kopyalandı':'Çevrimiçi'}</span>
       </div>
       <div class="thread-msgs" id="thread-msgs-inner"></div>
       ${key!=='evans' ? '<div class="thread-reply-area" id="thread-reply-area"></div>' : ''}
@@ -396,7 +401,7 @@ const PhoneSystem = (() => {
         if (!sent) {
           const replyDiv = document.createElement('div');
           replyDiv.className = 'reply-choices';
-          replyDiv.innerHTML = `<div class="reply-prompt">Choose your reply:</div>` +
+          replyDiv.innerHTML = `<div class="reply-prompt">Cevabını seç:</div>` +
             m.playerReplies.map((r,i) => `
               <button class="reply-choice-btn" data-key="${key}" data-day="${m.day}" data-idx="${i}">
                 ${r.label}
@@ -417,7 +422,7 @@ const PhoneSystem = (() => {
         const level = GameState.getCorruptionLevel();
         const isBlurred = m.photo.startsWith('blurred') && level < 4;
         if (isBlurred) {
-          content += `<div class="photo-bubble locked-photo">🔒 Image locked<br><small>Reach corruption level 4</small></div>`;
+          content += `<div class="photo-bubble locked-photo">🔒 Görsel kilitli<br><small>Yozlaşma seviye 4</small></div>`;
         } else {
           const imgName = m.photo.replace('blurred_','sarah_');
           content += `<div class="photo-bubble"><img src="assets/chars/${imgName}.jpg" style="max-width:140px;border-radius:8px" alt=""></div>`;
@@ -447,7 +452,7 @@ const PhoneSystem = (() => {
     // Show sent bubble
     const container = btn.parentElement;
     container.innerHTML = `<div class="chat-msg msg-right"><div class="chat-bubble-inner bubble-player">${reply.text}</div><div class="chat-time">sent</div></div>`;
-    UIRenderer.notify('Replied', reply.label);
+    UIRenderer.notify('Gönderildi', reply.label);
   };
 
   // ── SOCIAL MEDIA — "Prestige" ─────────────────────────────────────────────
@@ -465,7 +470,7 @@ const PhoneSystem = (() => {
     `;
 
     if (posts.length === 0) {
-      body.innerHTML += `<div class="phone-empty">No posts yet. Sarah hasn't posted anything.</div>`;
+      body.innerHTML += `<div class="phone-empty">Henüz paylaşım yok.</div>`;
       return;
     }
 
@@ -494,6 +499,56 @@ const PhoneSystem = (() => {
     });
   };
 
+  const renderVelvet = (body) => {
+    const day   = GameState.get('time.day');
+    const level = GameState.getCorruptionLevel();
+    const corr  = GameState.get('wife.stats.corruption') || 0;
+    const wName = GameState.get('wife.name');
+    const posts = VELVET_POSTS.filter(p => p.day <= day && p.minLevel <= level);
+
+    body.innerHTML = `
+      <div class="velvet-header">
+        <span class="velvet-logo">Velvet</span>
+        <span class="velvet-tag">@${wName.toLowerCase().replace(/\s/g,'')}_vip</span>
+      </div>
+      <div class="velvet-sub">Abonelik içerikleri — Evans\'ın önerdiği platform</div>
+    `;
+
+    if (!GameState.getFlag('foundPhoneMessages')) {
+      body.innerHTML += `<div class="phone-empty">🔒<br><br>Önce eşinin telefon mesajlarını bul.</div>`;
+      return;
+    }
+
+    if (posts.length === 0) {
+      body.innerHTML += `<div class="phone-empty">Henüz içerik yok. Gün ilerledikçe paylaşımlar açılır.</div>`;
+      return;
+    }
+
+    posts.reverse().forEach(p => {
+      const locked = (p.tier === 'vip' && corr < 52) || (p.tier === 'paid' && corr < 22);
+      const div = document.createElement('div');
+      div.className = 'velvet-post' + (locked ? ' locked' : '');
+      const imgBlock = p.photo && !locked
+        ? `<img src="assets/chars/${p.photo}.jpg" class="velvet-img" alt="">`
+        : `<div class="velvet-emoji">${p.emoji || '🔒'}</div>`;
+      div.innerHTML = `
+        <div class="velvet-post-title">${p.title} ${p.price ? `· $${p.price}` : '· Ücretsiz'}</div>
+        ${imgBlock}
+        <div class="velvet-caption">${locked ? (p.lockedText || 'Kilitli') : p.caption}</div>
+        ${!locked ? `<button class="phone-sm-btn velvet-view-btn">Görüntüle</button>` : ''}
+      `;
+      if (!locked) {
+        div.querySelector('.velvet-view-btn')?.addEventListener('click', () => {
+          GameState.addCounter('velvet_views', 1);
+          StatSystem?.add('wife', 'corruption', 2, { notify: false });
+          StatSystem?.add('player', 'cuck', 1, { notify: false });
+          UIRenderer.notify('Velvet', p.title);
+        });
+      }
+      body.appendChild(div);
+    });
+  };
+
   // ── GALLERY ───────────────────────────────────────────────────────────────
   const renderGallery = (body) => {
     const items = GALLERY_ITEMS.filter(i => i.unlocked());
@@ -517,12 +572,12 @@ const PhoneSystem = (() => {
       div.addEventListener('click', () => {
         body.innerHTML = `
           <div class="conv-header">
-            <button class="conv-back" data-action="back-to-gallery">◀ Gallery</button>
+            <button class="conv-back" data-action="back-to-gallery">◀ Kanıt</button>
             <span>${item.label}</span>
           </div>
           ${item.img ? `<img src="assets/chars/${item.img}.jpg" style="width:100%;max-height:260px;object-fit:contain;background:#000;">` : '<div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:48px">🗝</div>'}
           <div style="padding:14px;font-size:12px;color:#c4aab8;line-height:1.7">${item.desc}</div>
-          ${item.type==='photo' ? `<div style="padding:0 14px;font-size:10px;color:#665060">Added to evidence file. Usable for confrontation.</div>` : ''}
+          ${item.type==='photo' ? `<div style="padding:0 14px;font-size:10px;color:#665060">Kanıt dosyasına eklendi. Yüzleşmede kullanılabilir.</div>` : ''}
         `;
       });
       grid.appendChild(div);
@@ -533,34 +588,34 @@ const PhoneSystem = (() => {
   // ── RESEARCH ──────────────────────────────────────────────────────────────
   const renderResearch = (body) => {
     const items = [
-      { label:'Richard Evans — LinkedIn profile',   done:GameState.getFlag('researchedEvans'),
+      { label:'Richard Evans — LinkedIn profili',   done:GameState.getFlag('researchedEvans'),
         action:()=>{ GameState.setFlag('researchedEvans',true); GameState.addStat('player','intelligence',2); } },
-      { label:'Meridian Capital — employee list',   done:GameState.getFlag('researchedMeridian'),
+      { label:'Meridian Capital — çalışan listesi',   done:GameState.getFlag('researchedMeridian'),
         action:()=>{ GameState.setFlag('researchedMeridian',true); GameState.addStat('player','intelligence',1); } },
-      { label:'Private investigator — local firms', done:GameState.getFlag('researchedPI'),
+      { label:'Özel dedektif — yerel firmalar', done:GameState.getFlag('researchedPI'),
         action:()=>{ GameState.setFlag('researchedPI',true); GameState.addStat('player','alpha',1); } },
-      { label:'Divorce lawyer consultation',        done:GameState.getFlag('researchedLawyer'),
+      { label:'Boşanma avukatı danışmanlığı',        done:GameState.getFlag('researchedLawyer'),
         action:()=>{ GameState.setFlag('researchedLawyer',true); GameState.addStat('player','alpha',3); } },
-      { label:'How to access locked phone',         done:GameState.getFlag('researchedPhoneHack'),
-        action:()=>{ GameState.setFlag('researchedPhoneHack',true); UIRenderer.notify('Tip','Wait for her to leave the phone unlocked.'); } },
-      { label:'Hidden camera laws — your state',    done:GameState.getFlag('researchedCamLaw'),
+      { label:'Kilitli telefona erişim',         done:GameState.getFlag('researchedPhoneHack'),
+        action:()=>{ GameState.setFlag('researchedPhoneHack',true); UIRenderer.notify('İpucu','Telefonu açık bırakmasını bekle.'); } },
+      { label:'Gizli kamera yasaları — eyaletin',    done:GameState.getFlag('researchedCamLaw'),
         action:()=>{ GameState.setFlag('researchedCamLaw',true); GameState.addStat('player','intelligence',1); } },
     ];
 
     body.innerHTML = `<div style="padding:14px">
-      <div class="search-bar">🔍 <input placeholder="Search..." style="background:none;border:none;color:#ddd;outline:none;flex:1;font-size:13px" readonly></div>
+      <div class="search-bar">🔍 <input placeholder="Ara..." style="background:none;border:none;color:#ddd;outline:none;flex:1;font-size:13px" readonly></div>
     </div>`;
 
     items.forEach((item,i) => {
       const div = document.createElement('div');
       div.className = 'research-item' + (item.done?' done':'');
       div.innerHTML = `<span>${item.done?'✓ ':''} ${item.label}</span>
-        ${!item.done ? `<button class="phone-sm-btn" id="rsb${i}">Search</button>` : '<span style="color:#4a7a4a;font-size:11px">Found</span>'}`;
+        ${!item.done ? `<button class="phone-sm-btn" id="rsb${i}">Ara</button>` : '<span style="color:#4a7a4a;font-size:11px">Bulundu</span>'}`;
       body.querySelector('div').appendChild(div);
       if (!item.done) {
         div.querySelector(`#rsb${i}`)?.addEventListener('click', ()=>{
           item.action();
-          UIRenderer.notify('Research',`"${item.label}" — saved.`);
+          UIRenderer.notify('Araştırma',`"${item.label}" — kaydedildi.`);
           renderResearch(body);
         });
       }
@@ -572,20 +627,20 @@ const PhoneSystem = (() => {
     const s = GameState.getFullState();
     body.innerHTML = `
       <div class="bank-card">
-        <div class="bank-card-label">CHECKING ACCOUNT</div>
+        <div class="bank-card-label">VADESİZ HESAP</div>
         <div class="bank-balance">$${s.money.toLocaleString()}</div>
-        <div class="bank-debt-line">Loan balance: <span style="color:#c8426a">$${s.debt.toLocaleString()}</span></div>
+        <div class="bank-debt-line">Kredi bakiyesi: <span style="color:#c8426a">$${s.debt.toLocaleString()}</span></div>
       </div>
       <div style="padding:0 14px">
-        <div class="bank-section-title">RECENT TRANSACTIONS</div>
-        <div class="bank-tx"><span>Salary deposit</span><span style="color:#6ecf8a">+$200</span></div>
-        <div class="bank-tx"><span>Meridian Loan repayment</span><span style="color:#c8426a">-$50</span></div>
-        <div class="bank-tx"><span>Groceries</span><span style="color:#c8426a">-$40</span></div>
-        <div class="bank-tx"><span>Coffee (x3)</span><span style="color:#c8426a">-$12</span></div>
-        <div class="bank-section-title" style="margin-top:14px">ACTIONS</div>
-        <button class="phone-action-btn" id="pay-debt-btn">Pay Loan — $500 minimum</button>
+        <div class="bank-section-title">SON İŞLEMLER</div>
+        <div class="bank-tx"><span>Maaş yatırımı</span><span style="color:#6ecf8a">+$200</span></div>
+        <div class="bank-tx"><span>Meridian kredi taksiti</span><span style="color:#c8426a">-$50</span></div>
+        <div class="bank-tx"><span>Market</span><span style="color:#c8426a">-$40</span></div>
+        <div class="bank-tx"><span>Kahve (x3)</span><span style="color:#c8426a">-$12</span></div>
+        <div class="bank-section-title" style="margin-top:14px">İŞLEMLER</div>
+        <button class="phone-action-btn" id="pay-debt-btn">Kredi öde — en az $500</button>
         <div style="margin-top:8px;font-size:10px;color:#665060;text-align:center">
-          Paying off debt unlocks new locations and options.
+          Borç ödemek yeni konumlar ve seçenekler açar.
         </div>
       </div>
     `;
@@ -593,7 +648,7 @@ const PhoneSystem = (() => {
 
   const payDebt = () => {
     const s = GameState.getFullState();
-    if (s.money < 500) { UIRenderer.notify('Insufficient','You need $500 minimum.'); return; }
+    if (s.money < 500) { UIRenderer.notify('Yetersiz para','En az $500 gerekiyor.'); return; }
     GameState.addMoney(-500);
     GameState.set('debt', Math.max(0, s.debt - 500));
     UIRenderer.updateHUD();
@@ -654,7 +709,7 @@ const PhoneSystem = (() => {
   };
 
   return {
-    show, hide, switchApp, renderMessages, renderSocial,
+    show, hide, switchApp, renderMessages, renderSocial, renderVelvet,
     renderGallery, renderResearch, renderBank,
     openThread, sendReply, payDebt, checkNotifications,
     pushNotification, buildModal, _applyReward

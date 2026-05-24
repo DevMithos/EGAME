@@ -4,6 +4,7 @@ const ActionRouter = (() => {
       actionDef.onClick();
       return true;
     }
+    if (typeof WifePovEngine !== 'undefined' && WifePovEngine.handleAction(actionId)) return true;
     if (Story.handleAction(actionId)) return true;
     if (CuckQuestEngine.handleAction(actionId)) return true;
     if (typeof AlphaQuestEngine !== 'undefined' && AlphaQuestEngine.handleAction(actionId)) return true;

@@ -292,6 +292,12 @@ const UIRenderer = (() => {
     else {
       const ev = EventEngine.check();
       if (!ev) {
+        if (typeof StoryProgression !== 'undefined' && StoryProgression.tryThursdayOffice()) {
+          return;
+        }
+        if (typeof StoryProgression !== 'undefined' && StoryProgression.tryFridayLunch()) {
+          return;
+        }
         if (typeof StoryProgression !== 'undefined' && StoryProgression.tryAfternoonPhone()) {
           return;
         }
@@ -415,6 +421,7 @@ const UIRenderer = (() => {
     hideAll();
     if(!els.sceneSection){ console.error('scene-section missing'); return; }
     els.sceneSection.style.display='flex';
+    els.sceneSection.classList.toggle('pov-mode', !!scene.povMode);
     updateChapterRibbon();
 
     setBg(scene.bg, scene.bgImg);
@@ -427,11 +434,49 @@ const UIRenderer = (() => {
     }
 
     if (els.photoWrap && els.scenePhoto) {
-      if (scene.image) {
+      let videoEl = els.photoWrap.querySelector('video.vn-photo-video');
+      const hideVideo = () => {
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.hidden = true;
+        }
+      };
+      if (scene.video) {
+        if (!videoEl) {
+          videoEl = document.createElement('video');
+          videoEl.className = 'vn-photo vn-photo-video';
+          videoEl.playsInline = true;
+          videoEl.loop = true;
+          videoEl.muted = true;
+          videoEl.autoplay = true;
+          videoEl.onerror = () => {
+            hideVideo();
+            if (scene.image) {
+              els.scenePhoto.src = scene.image;
+              els.scenePhoto.hidden = false;
+              els.photoWrap.hidden = false;
+            } else {
+              els.photoWrap.hidden = true;
+            }
+          };
+          els.photoWrap.appendChild(videoEl);
+        }
+        els.scenePhoto.hidden = true;
+        els.scenePhoto.src = '';
+        videoEl.hidden = false;
+        videoEl.src = scene.video;
+        videoEl.play().catch(() => {});
+        els.photoWrap.hidden = false;
+      } else if (scene.image) {
+        hideVideo();
+        els.scenePhoto.hidden = false;
         els.scenePhoto.src = scene.image;
         els.photoWrap.hidden = false;
       } else {
+        hideVideo();
         els.scenePhoto.src = '';
+        els.scenePhoto.hidden = false;
         els.photoWrap.hidden = true;
       }
     }
@@ -440,6 +485,14 @@ const UIRenderer = (() => {
     els.actionRow.innerHTML = '';
 
     if (scene.narrator) addNarrator(scene.narrator);
+    if (scene.povMode) {
+      const banner = document.createElement('div');
+      banner.className = 'pov-banner';
+      banner.textContent = scene.povTier && typeof WifePovEngine !== 'undefined'
+        ? `Eş perspektifi · ${WifePovEngine.getTierLabel(scene.povTier)}`
+        : 'Eş perspektifi';
+      els.dialogArea?.prepend(banner);
+    }
 
     const dialogues = scene.dialogues || [];
     dialogues.forEach((d, i) => addDialog(d, i === dialogues.length - 1));
@@ -481,7 +534,7 @@ const UIRenderer = (() => {
 
   // ── ADD DIALOG BOX ────────────────────────────────────────────────────────
   const addDialog = (d, isActive = false) => {
-    if (!els.dialogArea || d.char === 'narrator') return;
+    if (!els.dialogArea) return;
     if (d.char === 'narrator') {
       addNarrator(d.text);
       return;

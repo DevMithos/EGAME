@@ -178,14 +178,14 @@ const StoryProgression = (() => {
       const labels = {
         beat_day1_home: 'Hikâye: Salona gir — gece sahnesini bitir',
         beat_tuesday_night: 'Hikâye: Salı akşamı planını onayla',
-        route_handoff_cuck: 'Hikâye: Boyun Eğen yolu — sonraki adımlar',
+        route_handoff_cuck: 'Hikâye: Cuckold yolu — sonraki adımlar',
         route_handoff_alpha: 'Hikâye: Alfa yolu — sonraki adımlar',
         route_handoff_sissy: 'Hikâye: Sissy yolu — sonraki adımlar',
         day2_wake: 'Hikâye: 2. gün sabahı',
         day2_wake_living: 'Hikâye: Kanepede uyanış',
         day2_bathroom: 'Hikâye: Duş al',
         day2_kitchen: 'Hikâye: Mutfak yüzleşmesi',
-        day2_route_choice: 'Hikâye: Rota seç (Alfa / Boyun Eğen / Sissy)',
+        day2_route_choice: 'Hikâye: Rota seç (Alfa / Cuckold / Sissy cuck)',
         day3_hub: 'Hikâye: Çarşamba mutfağı',
         day5_morning_note: 'Hikâye: Cuma sabahı — mutfak',
         day4_phone: 'Hikâye: Perşembe akşamı telefon',
@@ -205,10 +205,13 @@ const StoryProgression = (() => {
       return 'Evde uyu — 2. gün sabahı başlar';
     }
     if (!GameState.getFlag('routeChosen')) {
-      return '2. gün: Mutfak → rota seç';
+      return '2. gün: Mutfak → rota seç (Cuckold = ana hikâye)';
     }
     if (!GameState.getFlag('post_route_morning_done')) {
       return 'Görevleri yap → gece uyu (Çarşamba sabahı)';
+    }
+    if (GameState.get('time.day') >= 2 && !GameState.getFlag('foundPhoneMessages')) {
+      return 'Salon → Telefona Bak — Evans mesajlarını aç (sol panel 📱)';
     }
     if (!GameState.getFlag('day3_hub_done')) {
       return 'Çarşamba sabahı mutfak sahnesini bitir';
@@ -241,10 +244,23 @@ const StoryProgression = (() => {
       }
       return 'Akşam 17:00 sonra eve dön — telefon sahnesi';
     }
+    if (GameState.getFlag('day4_morning_done') && !GameState.getFlag('day4_afternoon_done')) {
+      const h = GameState.get('time.hour');
+      if (h >= 11 && h < 15) {
+        return 'Ofis → Kantin (11:00–15:00) — öğle dedikodu sahnesi';
+      }
+      return 'Perşembe öğle: Ofis → Kantin dedikodusunu dinle';
+    }
     if (GameState.getFlag('day4_phone_done') && !GameState.getFlag('day5_teaser_done')) {
       return 'Perşembe gecesi uyu — Cuma sabahı sahnesi';
     }
     if (GameState.getFlag('day5_teaser_done') && !GameState.getFlag('evt_done_day5_office')) {
+      if (!GameState.getFlag('day5_lunch_done')) {
+        const h = GameState.get('time.hour');
+        if (h >= 11 && h < 15) {
+          return 'Ofis → Kantin (11:00–15:00) — Cuma öğle tanık sahnesi';
+        }
+      }
       return 'Cuma 09:00–17:00 ofiste masanda — Evans sahnesi';
     }
     if (GameState.getFlag('evt_done_day5_office') && !GameState.getFlag('evt_done_day5_evening')) {
@@ -277,6 +293,12 @@ const StoryProgression = (() => {
 
     if (GameState.getFlag('cuck_q5_done') && !GameState.getFlag('cuck_epilogue_seen')) {
       return 'Salon: Epilog — Gece mesajı';
+    }
+    if (GameState.getFlag('alpha_q5_done') && !GameState.getFlag('alpha_epilogue_seen')) {
+      return 'Salon/çalışma odası: Alfa epilogu';
+    }
+    if (GameState.getFlag('sissy_q5_done') && !GameState.getFlag('sissy_epilogue_seen')) {
+      return 'Salon: Sissy epilogu';
     }
 
     if (typeof IntimacyEngine !== 'undefined') {
@@ -413,6 +435,39 @@ const StoryProgression = (() => {
     return true;
   };
 
+  const tryThursdayOffice = () => {
+    if (!GameState.getFlag('day4_morning_done')) return false;
+    if (GameState.getFlag('day4_afternoon_done')) return false;
+    sanitizeResume();
+    const resume = getResumeSceneId();
+    if (resume && !resume.startsWith('day4_afternoon')) return false;
+    const hour = GameState.get('time.hour');
+    if (hour < 11 || hour >= 15) return false;
+    if (LocationEngine.current() !== 'office_cafeteria') return false;
+    if (typeof Story !== 'undefined' && Story.SCENES?.day4_afternoon_office) {
+      Story.play('day4_afternoon_office');
+      return true;
+    }
+    return false;
+  };
+
+  const tryFridayLunch = () => {
+    if (!GameState.getFlag('day5_teaser_done')) return false;
+    if (GameState.getFlag('day5_lunch_done')) return false;
+    if (GameState.getFlag('evt_done_day5_office')) return false;
+    sanitizeResume();
+    const resume = getResumeSceneId();
+    if (resume && !resume.startsWith('day5_lunch')) return false;
+    const hour = GameState.get('time.hour');
+    if (hour < 11 || hour >= 15) return false;
+    if (LocationEngine.current() !== 'office_cafeteria') return false;
+    if (typeof Story !== 'undefined' && Story.SCENES?.day5_lunch_witness) {
+      Story.play('day5_lunch_witness');
+      return true;
+    }
+    return false;
+  };
+
   return {
     setResume,
     clearResume,
@@ -426,6 +481,8 @@ const StoryProgression = (() => {
     playMorningIfNeeded,
     onEnteredFreeRoam,
     tryAfternoonPhone,
+    tryThursdayOffice,
+    tryFridayLunch,
     tryFridayEvening,
     trySaturdayRooftop,
     sanitizeResume,

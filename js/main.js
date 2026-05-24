@@ -126,6 +126,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!GameState.getFlag('nameChosen')) return;
     openInventory();
   });
+
+  // ── PHONE ───────────────────────────────────────────────────────────────────
+  if (typeof PhoneSystem !== 'undefined') {
+    PhoneSystem.buildModal();
+    document.getElementById('btn-phone')?.addEventListener('click', () => {
+      if (!GameState.getFlag('nameChosen')) return;
+      PhoneSystem.show('messages');
+    });
+    EventBus.on('flagChanged', ({ flag }) => {
+      if (flag === 'foundPhoneMessages') {
+        const b = document.getElementById('phone-badge');
+        if (b) { b.style.display = 'inline'; b.textContent = '!'; }
+      }
+    });
+  }
+
   document.getElementById('inv-close')?.addEventListener('click', () => {
     document.getElementById('inv-modal').style.display = 'none';
   });

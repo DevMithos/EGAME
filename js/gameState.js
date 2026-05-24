@@ -11,7 +11,9 @@ const GameState = (() => {
   const DEFAULT_FLAGS = {
     nameChosen: false,
     routeChosen: false,
+    day1TailSuspicion: false,
     foundPhoneMessages: false,
+    phone_hacked_evans: false,
     talkedAboutMessages: false,
     wifeKnowsSuspicion: false,
     metBoss: false,
@@ -38,7 +40,11 @@ const GameState = (() => {
     cuck_q5_done: false,
     cuck_epilogue_seen: false,
     alpha_q5_done: false,
+    alpha_pi_hired: false,
+    hasPIReport: false,
+    alpha_epilogue_seen: false,
     sissy_q5_done: false,
+    sissy_epilogue_seen: false,
     economy_day1_bonus: false,
     sleptOnCouch: false,
     sleptLastNight: false,
@@ -62,6 +68,11 @@ const GameState = (() => {
     day4_teaser_done: false,
     day4_phone_done: false,
     day4_evening_note: false,
+    day4_morning_done: false,
+    day4_afternoon_done: false,
+    day5_lunch_done: false,
+    day4_afternoon_done: false,
+    day5_lunch_done: false,
     day5_teaser_done: false,
     day5_wake_pending: false,
     evt_done_day5_office: false,
@@ -74,6 +85,7 @@ const GameState = (() => {
     day7_teaser_done: false,
     day7_wake_pending: false,
     evt_done_day7_debt: false,
+    day7_debt_fought: false,
     intimacy_tease_done: false,
     intimacy_hj_done: false,
     intimacy_bj_done: false,
@@ -108,6 +120,7 @@ const GameState = (() => {
     energy: 100,
     debt: 500000,
     voyeur_watch_count: 0,
+    counters: { officeEncounters: 0 },
     lastWakeRoom: null,
     storyResumeSceneId: null,
     quests: { activeRoute: null, active: [], completed: [], failed: [], currentId: null },
@@ -154,6 +167,11 @@ const GameState = (() => {
     else state.flags = mergeFlags(state.flags);
 
     if (state.voyeur_watch_count === undefined) state.voyeur_watch_count = 0;
+    if (!state.counters || typeof state.counters !== 'object') {
+      state.counters = { officeEncounters: 0 };
+    } else if (state.counters.officeEncounters === undefined) {
+      state.counters.officeEncounters = 0;
+    }
     if (!state.quests || typeof state.quests !== 'object') {
       state.quests = clone(DEFAULT_STATE.quests);
     } else {
@@ -241,6 +259,25 @@ const GameState = (() => {
     if (typeof SleepSystem !== 'undefined') SleepSystem.checkExhaustion();
   };
 
+  /** Telefon / NTR seviye eşiği (0–5) — eş yozlaşmasına göre */
+  const getCorruptionLevel = () => {
+    const c = state.wife?.stats?.corruption || 0;
+    if (c >= 70) return 5;
+    if (c >= 52) return 4;
+    if (c >= 38) return 3;
+    if (c >= 22) return 2;
+    if (c >= 10) return 1;
+    return 0;
+  };
+
+  const getCounter = (name) => state.counters?.[name] || 0;
+
+  const addCounter = (name, amount = 1) => {
+    if (!state.counters) state.counters = {};
+    state.counters[name] = (state.counters[name] || 0) + amount;
+    EventBus.emit('counterChanged', { name, value: state.counters[name] });
+  };
+
   const addStat = (cat, name, n = 1) => {
     const cap = (v) => Math.max(0, Math.min(100, Math.round(v)));
     if (cat === 'player') {
@@ -319,5 +356,6 @@ const GameState = (() => {
     get, set, setFlag, getFlag, addMoney, addEnergy, addStat, advanceDay,
     getFullState, save, load, hasSave, resetToDefaults, importSaveJson, downloadSave,
     isAgeVerified, setAgeVerified, ensureStateShape, DEFAULT_FLAGS,
+    getCorruptionLevel, getCounter, addCounter,
   };
 })();

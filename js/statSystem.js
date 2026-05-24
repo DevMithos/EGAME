@@ -30,14 +30,14 @@ const StatSystem = (() => {
       { at: 75, msg: 'Kontrolü bırakmış gibisin.' },
     ],
     'wife.corruption': [
-      { at: 15, msg: 'Yakınlık: Öpüşme sahnesi açıldı (eş odadayken «Yakınlaş»).' },
+      { at: 12, msg: 'Yakınlık: Öpüşme sahnesi açıldı (eş odadayken «Yakınlaş»).' },
       { at: 20, msg: 'Elif daha özgür davranıyor — sınırlar bulanıklaşıyor.' },
-      { at: 28, msg: 'Yakınlık: Elle sahnesi açılabilir (önce öpüşmeyi tamamla).' },
-      { at: 40, msg: 'Yozlaşma yükseliyor: iş yerindeki bakışmalar artık tesadüf değil.' },
-      { at: 42, msg: 'Yakınlık: Oral sahne sırası geldi.' },
-      { at: 58, msg: 'Yakınlık: Seks sahnesi açılabilir.' },
+      { at: 22, msg: 'Yakınlık: Elle sahnesi açılabilir (önce öpüşmeyi tamamla).' },
+      { at: 36, msg: 'Yakınlık: Oral sahne sırası geldi.' },
+      { at: 50, msg: 'Yakınlık: Seks sahnesi açılabilir.' },
+      { at: 52, msg: 'Velvet VIP içerikleri açılabilir.' },
       { at: 60, msg: 'Eşin artık saklamıyor — sadece sen görmezden geliyorsun.' },
-      { at: 75, msg: 'Yakınlık: Anal sahne — en üst seviye.' },
+      { at: 65, msg: 'Yakınlık: Anal sahne — en üst seviye.' },
     ],
   };
 

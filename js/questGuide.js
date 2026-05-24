@@ -75,7 +75,28 @@ const QuestGuide = (() => {
         if (!GameState.getFlag('day2KitchenChoice')) {
           return '<strong>Sıradaki:</strong> Mutfakta eşinle konuş — dün geç gelme, anahtar kartı veya normal davran.';
         }
-        return '<strong>Sıradaki:</strong> Oturma odasında <em>rota seçimini</em> yap (Alfa / Boyun Eğen / Sissy).';
+        return '<strong>Sıradaki:</strong> Oturma odasında <em>rota seçimini</em> yap (Alfa / Cuckold / Sissy cuck).';
+      },
+    },
+    {
+      id: 'ep_story_arc',
+      title: 'Hikâye perdesi — 3 aşama',
+      summary: 'Şüphe → kanıt → NTR/POV. Mantık hatası olmaması için kanıtları sırayla topla.',
+      locked: () => !GameState.getFlag('prologueDone'),
+      complete: () => GameState.getFlag('ntr_netorase_done'),
+      active: () => GameState.getFlag('day1Done'),
+      tasks: () => [
+        { text: 'Perde 1: Gün 1 şüphe (takip / kart / Evans)', done: () => (typeof StoryHelpers !== 'undefined' ? StoryHelpers.suspicionLevel() >= 2 : GameState.getFlag('day1Done')) },
+        { text: 'Perde 2: Rota + telefon + kapı NTR', done: () => GameState.getFlag('routeChosen') && GameState.getFlag('foundPhoneMessages') },
+        { text: 'Perde 3: Otel + netorase + geç dönüş', done: () => GameState.getFlag('ntr_netorase_done') },
+      ],
+      nextHint: () => {
+        const s = typeof StoryHelpers !== 'undefined' ? StoryHelpers.suspicionLevel() : 0;
+        if (s < 2) return '<strong>Perde 1:</strong> Gün 1 — arabayı takip et veya evde kart ara. Henüz kanıt yok, sadece şüphe.';
+        if (!GameState.getFlag('routeChosen')) return '<strong>Perde 2:</strong> Gün 2 mutfak → rota seç (Cuckold = ana hikâye).';
+        if (!GameState.getFlag('ntr_boss_door_done')) return '<strong>Perde 2:</strong> Gece 21:00+ ev — kapı NTR → eş POV (yozlaşmaya göre elle/oral).';
+        if (!GameState.getFlag('ntr_netorase_done')) return '<strong>Perde 3:</strong> Otel → netorase sandalye. POV motoru otomatik devreye girer.';
+        return 'Ana hikâye yayını tamamlandı. Epilog ve 2. hafta serbest.';
       },
     },
     {
@@ -121,11 +142,34 @@ const QuestGuide = (() => {
         if (typeof IntimacyEngine === 'undefined') return null;
         const p = IntimacyEngine.getProgressSummary();
         const next = IntimacyEngine.getNextLockedTier();
-        if (!next) return 'Tüm yakınlık sahneleri açıldı.';
+        const tier = typeof WifePovEngine !== 'undefined' ? WifePovEngine.getTierLabel() : '';
+        if (!next) return `Yozlaşma ${p.corruption}%. Tüm yakınlık sahneleri açıldı. NTR olaylarında eş POV: ${tier}.`;
         const why = IntimacyEngine.canPlay(next)
           ? `<strong>Hazır:</strong> ${next.label} — eş yatak odası / salon / banyoda.`
           : `<strong>Sıradaki:</strong> ${next.label} — yozlaşma ${next.minCorruption}%+ ve önceki adım.`;
-        return `Yozlaşma ${p.corruption}%. ${why} Her sahne günde bir kez.`;
+        return `Yozlaşma ${p.corruption}%. ${why} Kapı/NTR sahnelerinde aynı seviye POV (${tier}).`;
+      },
+    },
+    {
+      id: 'ep_phone',
+      title: 'Telefon — mesajlar & sosyal',
+      summary: 'Eşinin telefonunu bul, Evans sohbetini oku, Prestige ve Velvet paylaşımlarını takip et.',
+      locked: () => !GameState.getFlag('day1Done'),
+      complete: () => GameState.getFlag('phone_hacked_evans') && GameState.getCounter('velvet_views') >= 2,
+      active: () => GameState.getFlag('day1Done'),
+      tasks: () => [
+        { text: 'Salon → Telefonu kontrol et (2. gün+)', done: () => GameState.getFlag('foundPhoneMessages') },
+        { text: 'Evans ↔ eş sohbetini oku', done: () => GameState.getFlag('phone_hacked_evans') },
+        { text: 'Prestige veya Velvet\'te 2+ içerik gör', done: () => GameState.getCounter('velvet_views') >= 2 },
+      ],
+      nextHint: () => {
+        if (!GameState.getFlag('foundPhoneMessages')) {
+          return '<strong>Sıradaki:</strong> 2. günden itibaren <em>oturma odası → Telefonu kontrol et</em>. Sol panel 📱 butonu da açar.';
+        }
+        if (!GameState.getFlag('phone_hacked_evans')) {
+          return '<strong>Sıradaki:</strong> Telefon → Mesajlar → Richard Evans sohbetini aç. Okudukça yozlaşma artar.';
+        }
+        return '<strong>Sıradaki:</strong> Prestige (Instagram) ve Velvet (abonelik) sekmelerini kontrol et — gün ilerledikçe yeni paylaşımlar.';
       },
     },
     {
@@ -246,8 +290,11 @@ const QuestGuide = (() => {
       active: () => GameState.getFlag('day3_hub_done') && !GameState.getFlag('day6_arc_done'),
       tasks: () => [
         { text: 'Çarşamba gecesi uyu → Perşembe sabahı', done: () => GameState.getFlag('day4_teaser_done') },
+        { text: 'Perşembe sabah notu', done: () => GameState.getFlag('day4_morning_done') },
+        { text: 'Perşembe öğle kantin dedikodusu (POV)', done: () => GameState.getFlag('day4_afternoon_done') },
         { text: 'Perşembe 17:00–22:00 evde telefon sahnesi', done: () => GameState.getFlag('day4_phone_done') },
         { text: 'Perşembe gecesi uyu → Cuma sabahı', done: () => GameState.getFlag('day5_teaser_done') },
+        { text: 'Cuma öğle kantin tanık sahnesi (POV)', done: () => GameState.getFlag('day5_lunch_done') },
         { text: 'Cuma ofiste masanda Evans sahnesi', done: () => GameState.getFlag('evt_done_day5_office') },
         { text: 'Cuma 19:00+ salonda akşam sahnesi', done: () => GameState.getFlag('evt_done_day5_evening') },
         { text: 'Cuma gecesi uyu → Cumartesi sabahı', done: () => GameState.getFlag('day6_teaser_done') },
@@ -261,11 +308,20 @@ const QuestGuide = (() => {
         if (!GameState.getFlag('day4_teaser_done')) {
           return '<strong>Sıradaki:</strong> Çarşamba gecesi <em>uyu</em> → Perşembe sabahı notu.';
         }
+        if (!GameState.getFlag('day4_morning_done')) {
+          return '<strong>Sıradaki:</strong> Perşembe sabahı notu — uyanınca otomatik başlar.';
+        }
+        if (!GameState.getFlag('day4_afternoon_done')) {
+          return '<strong>Sıradaki:</strong> Perşembe 11:00–15:00 <em>Ofis → Kantin</em> — öğle dedikodusu + POV.';
+        }
         if (!GameState.getFlag('day4_phone_done')) {
           return '<strong>Sıradaki:</strong> Perşembe 17:00–22:00 arası <em>salon, mutfak veya yatak odasında</em> ol.';
         }
         if (!GameState.getFlag('day5_teaser_done')) {
           return '<strong>Sıradaki:</strong> Perşembe gecesi <em>uyu</em> → Cuma mutfak sahnesi.';
+        }
+        if (!GameState.getFlag('day5_lunch_done')) {
+          return '<strong>Sıradaki:</strong> Cuma 11:00–15:00 <em>Ofis → Kantin</em> — öğle tanık sahnesi + POV.';
         }
         if (!GameState.getFlag('evt_done_day5_office')) {
           return '<strong>Sıradaki:</strong> Cuma 09:00–17:00 <em>Ofis → Masa</em>. Sahne otomatik başlar.';
@@ -295,11 +351,11 @@ const QuestGuide = (() => {
       tasks: () => [
         { text: 'Cumartesi gecesi uyu → Pazar sabahı', done: () => GameState.getFlag('day7_teaser_done') },
         { text: 'Çalışma odasında borç zarfı', done: () => GameState.getFlag('evt_done_day7_debt') },
-        { text: 'Rota epilogu (cuck: salon)', done: () => {
+        { text: 'Rota epilogu', done: () => {
           const r = GameState.get('quests.activeRoute');
           if (r === 'cuck') return GameState.getFlag('cuck_epilogue_seen');
-          if (r === 'alpha') return GameState.getFlag('alpha_q5_done');
-          if (r === 'sissy') return GameState.getFlag('sissy_q5_done');
+          if (r === 'alpha') return GameState.getFlag('alpha_epilogue_seen');
+          if (r === 'sissy') return GameState.getFlag('sissy_epilogue_seen');
           return false;
         }},
       ],
@@ -314,6 +370,12 @@ const QuestGuide = (() => {
         if (r === 'cuck' && !GameState.getFlag('cuck_epilogue_seen')) {
           return '<strong>Epilog:</strong> Salon → <em>Epilog: Gece mesajı</em>.';
         }
+        if (r === 'alpha' && !GameState.getFlag('alpha_epilogue_seen')) {
+          return '<strong>Epilog:</strong> Salon / çalışma odası → <em>Evans yüzleşmesi</em>.';
+        }
+        if (r === 'sissy' && !GameState.getFlag('sissy_epilogue_seen')) {
+          return '<strong>Epilog:</strong> Salon → <em>Evans mesajı</em>.';
+        }
         return '2. hafta serbest oyun — görev rehberindeki rota adımlarına devam et.';
       },
     },
@@ -325,8 +387,8 @@ const QuestGuide = (() => {
       complete: () => {
         const r = GameState.get('quests.activeRoute');
         if (r === 'cuck') return GameState.getFlag('cuck_epilogue_seen');
-        if (r === 'alpha') return GameState.getFlag('alpha_q5_done');
-        if (r === 'sissy') return GameState.getFlag('sissy_q5_done');
+        if (r === 'alpha') return GameState.getFlag('alpha_epilogue_seen');
+        if (r === 'sissy') return GameState.getFlag('sissy_epilogue_seen');
         return false;
       },
       active: () => {
@@ -335,8 +397,8 @@ const QuestGuide = (() => {
         const allDone = QuestSystem.getList(r).every((q) => QuestSystem.isComplete(q));
         if (!allDone) return false;
         if (r === 'cuck') return !GameState.getFlag('cuck_epilogue_seen');
-        if (r === 'alpha') return !GameState.getFlag('alpha_q5_done');
-        if (r === 'sissy') return !GameState.getFlag('sissy_q5_done');
+        if (r === 'alpha') return !GameState.getFlag('alpha_epilogue_seen');
+        if (r === 'sissy') return !GameState.getFlag('sissy_epilogue_seen');
         return false;
       },
       tasks: () => {
@@ -345,10 +407,10 @@ const QuestGuide = (() => {
           return [{ text: 'Salonda epilog sahnesini oyna', done: () => GameState.getFlag('cuck_epilogue_seen') }];
         }
         if (r === 'alpha') {
-          return [{ text: 'Alfa 25+ iken yönetici katına git', done: () => GameState.getFlag('alpha_q5_done') }];
+          return [{ text: 'Salon/çalışma odasında alfa epilogu', done: () => GameState.getFlag('alpha_epilogue_seen') }];
         }
         if (r === 'sissy') {
-          return [{ text: 'Sissy 35+ ve AVM günlük kıyafet', done: () => GameState.getFlag('sissy_q5_done') }];
+          return [{ text: 'Salonda sissy epilogu', done: () => GameState.getFlag('sissy_epilogue_seen') }];
         }
         return [];
       },
@@ -356,6 +418,12 @@ const QuestGuide = (() => {
         const r = GameState.get('quests.activeRoute');
         if (r === 'cuck' && !GameState.getFlag('cuck_epilogue_seen')) {
           return '<strong>Epilog:</strong> 5. görev bittikten sonra <em>Salon</em>da <strong>Epilog: Gece mesajı</strong> butonuna bas.';
+        }
+        if (r === 'alpha' && !GameState.getFlag('alpha_epilogue_seen')) {
+          return '<strong>Epilog:</strong> Yönetici katından sonra <em>Evans yüzleşmesi</em> epilogunu oyna.';
+        }
+        if (r === 'sissy' && !GameState.getFlag('sissy_epilogue_seen')) {
+          return '<strong>Epilog:</strong> Salon → <em>Evans mesajı</em> epilogu.';
         }
         return null;
       },

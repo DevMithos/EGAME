@@ -21,8 +21,57 @@ const SissyQuestEngine = (() => {
     if (next && QUEST_HINTS[next.id]) {
       setTimeout(() => UIRenderer.notify('Sıradaki adım', QUEST_HINTS[next.id]), 1200);
     } else if (questId === 'sissy_q5') {
-      setTimeout(() => UIRenderer.notify('Bölüm tamamlandı', 'Sissy görev zinciri bitti.'), 1200);
+      setTimeout(() => UIRenderer.notify('Epilog', 'Salonda «Sissy epilogu» aksiyonunu kullan.'), 1200);
     }
+  };
+
+  const canShowEpilogue = () =>
+    isActive()
+    && GameState.getFlag('sissy_q5_done')
+    && !GameState.getFlag('sissy_epilogue_seen')
+    && ['living', 'bedroom'].includes(LocationEngine.current());
+
+  const startEpilogue = () => {
+    if (!canShowEpilogue()) return false;
+    UIRenderer.showScene({
+      bg: 'living',
+      bgImg: 'assets/bg/living.jpg',
+      image: null,
+      narrator: 'Akşam. Evans mesaj attı — «Kapı açık. Gel.» Eşin işte. Sen evdesin.',
+      dialogues: [
+        { char: 'player', text: '(Aynada kendine baktın. Günlük kıyafet — ama içinde farklı hissediyorsun.)' },
+        { char: 'player', text: '"Belki sadece konuşmak için..."' },
+      ],
+      actions: [
+        { id: 'sissy_epi_open', label: 'Kapıyı aç — Evans içeri girsin', icon: '🚪' },
+        { id: 'sissy_epi_hide', label: 'Mesajı sil — gardıroba saklan', icon: '👗' },
+      ],
+    });
+    return true;
+  };
+
+  const finishEpilogue = (caught) => {
+    GameState.setFlag('sissy_epilogue_seen', true);
+    StatSystem.add('player', 'sissy', caught ? 10 : 6, { notify: true });
+    if (caught) StatSystem.add('player', 'cuck', 4, { notify: false });
+    UIRenderer.showScene({
+      bg: caught ? 'living' : 'bedroom',
+      bgImg: caught ? 'assets/bg/living.jpg' : 'assets/bg/bedroom.jpg',
+      image: 'assets/chars/boss_avatar.jpg',
+      narrator: caught
+        ? 'Evans seni iç çamaşırıyla yakaladı. Gülüyor — eşinin adını söylüyor.'
+        : 'Gardıropta saklandın. Evans kapıda bekledi — sonra gitti. Mesaj: «Yarın.»',
+      dialogues: caught
+        ? [
+          { char: 'boss', text: '"Can... ilginç bir kocaymış. Belki eşinle konuşuruz."' },
+          { char: 'player', text: '(Utanç — ama vücudun titriyor. Ne istediğini artık biliyorsun.)' },
+        ]
+        : [
+          { char: 'player', text: '"Henüz değil. Ama bir gün kapıyı açacağım."' },
+        ],
+      actions: [{ id: 'return_room', label: 'Devam et', icon: '↩' }],
+    });
+    UIRenderer.notify('Bölüm 5', 'Sissy epilogu tamamlandı.');
   };
 
   const openWardrobe = () => {
@@ -87,6 +136,15 @@ const SissyQuestEngine = (() => {
         isSissyQuest: true,
       });
     }
+    if (canShowEpilogue() && ['living', 'bedroom'].includes(locId)) {
+      actions.push({
+        id: 'sissy_start_epilogue',
+        label: 'Epilog: Evans mesajı (Bölüm 5)',
+        icon: '🚪',
+        timeCost: 'browse',
+        isSissyQuest: true,
+      });
+    }
     return actions;
   };
 
@@ -96,6 +154,14 @@ const SissyQuestEngine = (() => {
         return openWardrobe();
       case 'sissy_try_mirror':
         return tryMirror();
+      case 'sissy_start_epilogue':
+        return startEpilogue();
+      case 'sissy_epi_open':
+        finishEpilogue(true);
+        return true;
+      case 'sissy_epi_hide':
+        finishEpilogue(false);
+        return true;
       default:
         return false;
     }
@@ -118,5 +184,7 @@ const SissyQuestEngine = (() => {
     handleAction,
     getExtraActions,
     handleRoomFlavor,
+    canShowEpilogue,
+    startEpilogue,
   };
 })();

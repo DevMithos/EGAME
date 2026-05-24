@@ -13,7 +13,7 @@ const IntimacyEngine = (() => {
     {
       id: 'tease',
       flag: 'intimacy_tease_done',
-      minCorruption: 15,
+      minCorruption: 12,
       prevFlag: null,
       label: 'Öpüş & okşa',
       icon: '💋',
@@ -23,7 +23,7 @@ const IntimacyEngine = (() => {
     {
       id: 'handjob',
       flag: 'intimacy_hj_done',
-      minCorruption: 28,
+      minCorruption: 22,
       prevFlag: 'intimacy_tease_done',
       label: 'Elle tatmin',
       icon: '✋',
@@ -33,7 +33,7 @@ const IntimacyEngine = (() => {
     {
       id: 'blowjob',
       flag: 'intimacy_bj_done',
-      minCorruption: 42,
+      minCorruption: 36,
       prevFlag: 'intimacy_hj_done',
       label: 'Oral (o sana)',
       icon: '👄',
@@ -43,7 +43,7 @@ const IntimacyEngine = (() => {
     {
       id: 'sex',
       flag: 'intimacy_sex_done',
-      minCorruption: 58,
+      minCorruption: 50,
       prevFlag: 'intimacy_bj_done',
       label: 'Seks',
       icon: '❤️',
@@ -53,7 +53,7 @@ const IntimacyEngine = (() => {
     {
       id: 'anal',
       flag: 'intimacy_anal_done',
-      minCorruption: 75,
+      minCorruption: 65,
       prevFlag: 'intimacy_sex_done',
       label: 'Anal',
       icon: '🔥',

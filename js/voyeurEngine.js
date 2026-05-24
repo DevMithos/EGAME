@@ -90,31 +90,56 @@ const VoyeurEngine = (() => {
         const deep = isDeepWatch();
         const first = (GameState.get('voyeur_watch_count') || 0) === 0;
 
-        StatSystem.add('player', 'cuck', deep ? 8 : 6, { notify: true });
-        StatSystem.add('wife', 'corruption', deep ? 6 : 4, { notify: true });
-        StatSystem.add('wife', 'secrecy', 3, { notify: false });
-        StatSystem.add('wife', 'horniness', deep ? 4 : 2, { notify: false });
-        StatSystem.add('wife', 'love', -2, { notify: false });
+        const afterPov = () => {
+          StatSystem.add('player', 'cuck', deep ? 8 : 6, { notify: true });
+          StatSystem.add('wife', 'corruption', deep ? 6 : 4, { notify: true });
+          StatSystem.add('wife', 'secrecy', 3, { notify: false });
+          StatSystem.add('wife', 'horniness', deep ? 4 : 2, { notify: false });
+          StatSystem.add('wife', 'love', -2, { notify: false });
 
-        const count = (GameState.get('voyeur_watch_count') || 0) + 1;
-        GameState.set('voyeur_watch_count', count);
-        QuestSystem.syncCompleted();
+          const count = (GameState.get('voyeur_watch_count') || 0) + 1;
+          GameState.set('voyeur_watch_count', count);
+          GameState.addCounter('officeEncounters', 1);
+          QuestSystem.syncCompleted();
 
-        if (deep) {
-          GameState.setFlag('cuck_q5_done', true);
-          QuestSystem.completeById('cuck_q5_done');
-          UIRenderer.showScene({
-            bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
-            narrator: 'Hiçbir şey söylemedin. İzledin. Kabul ettin. İçinde bir kapı kapandı — ve başka bir kapı açıldı.',
-            dialogues: [{ char: 'player', text: '"Ben bunu istiyorum... değil mi?"' }],
-            actions: [{ id: 'voyeur_aftermath', label: 'Masana dön', icon: '↩' }],
+          if (deep) {
+            GameState.setFlag('cuck_q5_done', true);
+            QuestSystem.completeById('cuck_q5_done');
+            UIRenderer.showScene({
+              bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+              narrator: '— Koca perspektifi — POV bitti. Koridorda donmuş duruyorsun.',
+              dialogues: [
+                { char: 'player', text: '"Hiçbir şey söylemedim. İzledim. Kabul ettim."' },
+                { char: 'player', text: '"Ben bunu istiyorum... değil mi?"' },
+              ],
+              actions: [{ id: 'voyeur_aftermath', label: 'Masana dön', icon: '↩' }],
+            });
+          } else if (first) {
+            UIRenderer.showScene({
+              bg: 'office', bgImg: 'assets/bg/office.jpg', image: 'assets/chars/sarah_suspicious.jpg',
+              narrator: '— Koca perspektifi — İlk izleme. Yüzün ifadesiz — en azından öyle umuyorsun.',
+              dialogues: [{ char: 'player', text: '(Onun gözünden gördün. Şimdi masana dönmelisin.)' }],
+              actions: [{ id: 'voyeur_aftermath', label: 'Masana dön', icon: '↩' }],
+            });
+            UIRenderer.notify('Görev 4', 'İlk gizli izleme. Boyun Eğme 30 olunca 5. görev açılır.');
+          } else {
+            UIRenderer.showScene({
+              bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+              narrator: '— Koca perspektifi — Yine duydun. Yine sustun.',
+              dialogues: [{ char: 'player', text: '(POV bitti. Rutinleşiyor.)' }],
+              actions: [{ id: 'voyeur_aftermath', label: 'Masana dön', icon: '↩' }],
+            });
+          }
+        };
+
+        if (typeof WifePovEngine !== 'undefined') {
+          WifePovEngine.play('office_door', {
+            bg: 'office',
+            bgImg: 'assets/bg/office.jpg',
+            onReturn: afterPov,
           });
-        } else if (first) {
-          UIRenderer.notify('Görev 4', 'İlk gizli izleme tamamlandı. Boyun Eğme 30 olunca 5. görev açılır.');
-          finishDay();
         } else {
-          UIRenderer.notify('Boyun Eğme', 'İzledin ve sustun.');
-          finishDay();
+          afterPov();
         }
         return true;
       }

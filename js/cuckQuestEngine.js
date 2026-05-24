@@ -141,17 +141,37 @@ const CuckQuestEngine = (() => {
         return startEpilogue();
 
       case 'cuck_epi_cam':
-        UIRenderer.showScene({
-          bg: 'study',
-          bgImg: 'assets/bg/study.jpg',
-          image: 'assets/chars/boss_avatar.jpg',
-          narrator: 'Gece 23:12 kaydı. Kapı zili. Tanıdık bir erkek sesi. Eşin gülüyor — sen yatak odasındasın, uyuyormuş gibi yapıyorsun.',
-          dialogues: [
-            { char: 'wife', text: '"Sessiz ol, Richard."' },
-            { char: 'player', text: '(Ekranda izliyorsun. Hiçbir şey yapmıyorsun.)' },
-          ],
-          actions: [{ id: 'cuck_epi_end', label: 'Kaydı kapat', icon: '↩' }],
-        });
+        if (typeof WifePovEngine !== 'undefined') {
+          WifePovEngine.play('cam_live', {
+            bg: 'living',
+            bgImg: 'assets/bg/living.jpg',
+            onReturn: () => {
+              UIRenderer.showScene({
+                bg: 'study',
+                bgImg: 'assets/bg/study.jpg',
+                image: 'assets/chars/boss_avatar.jpg',
+                narrator: 'Gece 23:12 kaydı. Kapı zili. Tanıdık bir erkek sesi. Eşin gülüyor — sen yatak odasındasın, uyuyormuş gibi yapıyorsun.',
+                dialogues: [
+                  { char: 'wife', text: '"Sessiz ol, Richard."' },
+                  { char: 'player', text: '(Ekranda izliyorsun. Az önce onun gözünden gördün.)' },
+                ],
+                actions: [{ id: 'cuck_epi_end', label: 'Kaydı kapat', icon: '↩' }],
+              });
+            },
+          });
+        } else {
+          UIRenderer.showScene({
+            bg: 'study',
+            bgImg: 'assets/bg/study.jpg',
+            image: 'assets/chars/boss_avatar.jpg',
+            narrator: 'Gece 23:12 kaydı. Kapı zili. Tanıdık bir erkek sesi. Eşin gülüyor — sen yatak odasındasın, uyuyormuş gibi yapıyorsun.',
+            dialogues: [
+              { char: 'wife', text: '"Sessiz ol, Richard."' },
+              { char: 'player', text: '(Ekranda izliyorsun. Hiçbir şey yapmıyorsun.)' },
+            ],
+            actions: [{ id: 'cuck_epi_end', label: 'Kaydı kapat', icon: '↩' }],
+          });
+        }
         return true;
 
       case 'cuck_epi_end':

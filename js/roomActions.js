@@ -385,10 +385,32 @@ const RoomActions = (() => {
         advance(actionDef);
         if (!GameState.getFlag('day1Done')) {
           flavor('İş e-postaları ve bir haber uygulaması. Henüz şüpheli bir şey yok.');
+        } else if (!GameState.getFlag('foundPhoneMessages')) {
+          GameState.setFlag('foundPhoneMessages', true);
+          StatSystem.add('wife', 'corruption', 4, { notify: true });
+          StatSystem.add('player', 'cuck', 2, { notify: false });
+          UIRenderer.showScene({
+            bg: bg(), bgImg: bgImg(),
+            image: 'assets/chars/sarah_suspicious.jpg',
+            narrator: 'Oturma odasında unuttuğu telefon titriyor. Ekran açık — silinmiş sohbet izleri.',
+            dialogues: [
+              { char: 'player', text: '"Richard... gece yarısı mesajları."' },
+              { char: 'player', text: '(Sol panel → Telefon ile Evans sohbetini oku.)' },
+            ],
+            actions: [
+              { id: 'phone_open_now', label: '📱 Telefonu aç', icon: '📱' },
+              { id: 'return_room', label: 'Sonra bak', icon: '↩' },
+            ],
+          });
         } else {
-          flavor('Bilinmeyen bir numaradan bildirim — okuyamadan silinmiş.',
-            [{ char: 'player', text: '"Kimdi o?"' }]);
+          flavor('Telefonunda Evans ile eşinin sohbet kopyası duruyor. Sol panel → Telefon.',
+            [{ char: 'player', text: '"Her gece biraz daha net."' }]);
         }
+        return true;
+
+      case 'phone_open_now':
+        if (typeof PhoneSystem !== 'undefined') PhoneSystem.show('messages');
+        else UIRenderer.renderLocation(LocationEngine.current(), { force: true });
         return true;
 
       case 'wardrobe':

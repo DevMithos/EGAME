@@ -193,9 +193,16 @@ const Story = (() => {
     },
     follow_sarah_2: {
       id: 'follow_sarah_2', bg: 'street', bgImg: 'assets/bg/street.jpg', image: null,
-      narrator: 'The Meridian Hotel\'in otoparkına giriyor. Gri takım elbiseli bir adam bekliyor. Kapıyı onun için açıyor.',
-      dialogues: [{ char: 'player', text: '"...O da kim?"' }],
-      onEnter: () => { GameState.setFlag('sawHotelDay1',true); GameState.addStat('wife','corruption',5); },
+      narrator: 'Meridian Capital\'i geçiyor — ofis binası değil. The Meridian Hotel\'in otopark rampasına dönüyor. Uzakta gri takım elbiseli bir siluet kapıyı onun için tutuyor. Yüzünü göremiyorsun.',
+      dialogues: [
+        { char: 'player', text: `"${GameState.get('wife.name')} oraya girdi. Kim o adam?"` },
+        { char: 'player', text: '(Kanıt değil bu — henüz. Ama midende bir şey düğümleniyor.)' },
+      ],
+      onEnter: () => {
+        GameState.setFlag('day1TailSuspicion', true);
+        GameState.addStat('player', 'alpha', 2);
+        GameState.addStat('wife', 'secrecy', 3);
+      },
       actions: [
         { id: 'goto_confront_hotel', label: 'Peşlerinden gir',      icon: '😡' },
         { id: 'goto_watch_hotel',    label: 'Bekle ve izle',        icon: '👁' },
@@ -204,16 +211,28 @@ const Story = (() => {
     },
     confront_hotel: {
       id: 'confront_hotel', bg: 'street', bgImg: 'assets/bg/street.jpg', image: null,
-      narrator: 'İçeri giriyorsun. Lobi kalabalık. Çoktan kaybolmuşlar.',
-      dialogues: [{ char: 'player', text: '"Onları kaybettim. Resepsiyon hiçbir şey söylemiyor."' }],
-      onEnter: () => GameState.addStat('player','alpha',2),
+      narrator: 'İçeri giriyorsun. Lobi kalabalık. Asansör kapısı kapanırken siluet — belki Evans, belki değil.',
+      dialogues: [
+        { char: 'player', text: '"Onları kaybettim. Resepsiyon «gizlilik» diyor."' },
+      ],
+      onEnter: () => {
+        GameState.setFlag('sawHotelDay1', true);
+        GameState.addStat('player', 'alpha', 3);
+      },
       actions: [{ id: 'goto_office_day1', label: 'İşe git.', icon: '🏢' }]
     },
     watch_hotel: {
       id: 'watch_hotel', bg: 'street', bgImg: 'assets/bg/street.jpg', image: null,
-      narrator: '45 dakika bekliyorsun. Birlikte çıkıyorlar. Onun söylediği bir şeye gülüyor.',
-      dialogues: [{ char: 'player', text: '"Mutlu görünüyor..."' }],
-      onEnter: () => { GameState.addStat('player','cuck',5); GameState.addStat('wife','corruption',8); },
+      narrator: '45 dakika bekliyorsun. Birlikte çıkıyorlar — mesafeli ama tanıdık. Onun söylediği bir şeye gülüyor. Adamın yüzü net: Richard Evans\'a benziyor.',
+      dialogues: [
+        { char: 'player', text: '"Mutlu görünüyor... Evans mı? Emin değilim ama otel kartı artık tesadüf değil."' },
+      ],
+      onEnter: () => {
+        GameState.setFlag('sawHotelDay1', true);
+        GameState.addStat('player', 'cuck', 4);
+        GameState.addStat('wife', 'corruption', 3);
+        GameState.addStat('wife', 'secrecy', 4);
+      },
       actions: [{ id: 'goto_office_day1', label: 'Sessizce işe sür.', icon: '🏢' }]
     },
     leave_hotel: {
@@ -433,9 +452,9 @@ const Story = (() => {
         { char: 'player', text: '(Netorare oyunlarında kocalar böyle başlar — borç, korku, sonra izlemek.)' },
       ],
       actions: [
-        { id: 'goto_route_alpha_intro', label: '👑  Kontrolü ele al. Gerçeği bul. Yüzleş.', icon: '' },
-        { id: 'goto_route_cuck_intro',  label: '👁  İzle. Bekle. Olayların gelişmesine izin ver.',            icon: '' },
-        { id: 'goto_route_sissy_intro', label: '🌸  İçinde bir şey kıpırdıyor. Gömülü bir his.', icon: '' },
+        { id: 'goto_route_alpha_intro', label: '👑  Alfa — kontrolü geri al, gerçeği bul', icon: '' },
+        { id: 'goto_route_cuck_intro',  label: '👁  Cuckold — ana hikâye (NTR / netorase)', icon: '' },
+        { id: 'goto_route_sissy_intro', label: '🌸  Sissy cuck — kadınlaş, yine de izle', icon: '' },
       ]
     },
 
@@ -492,16 +511,17 @@ const Story = (() => {
     // ── CUCK ROUTE ─────────────────────────────────────────────────────────────
     route_cuck_intro: {
       id: 'route_cuck_intro', bg: 'living', bgImg: 'assets/bg/living.jpg', image: null,
-      narrator: 'Soğuk kahvenle oturuyorsun. Öfke değil — daha sessiz, daha tehlikeli bir şey.',
+      narrator: 'Soğuk kahvenle oturuyorsun. Öfke değil — daha sessiz, daha tehlikeli bir şey. Ana hikâye: netorare, netorase, cuckold.',
       dialogues: [
         { char: 'player', text: '"Yukiko hikâyesinde koca, karısını borç için verdi. Pişman oldu mu? Yoksa arzuladı mı?"' },
         { char: 'player', text: '"Ben de mi öyle olacağım — izleyen, konuşmayan, izin veren?"' },
-        { char: 'player', text: '"Ya sadece olmasına izin verseydim? Her şeyi bilen ama dokunmayan bir hayalet gibi."' },
+        { char: 'player', text: '"Ya sadece olmasına izin verseydim? Her şeyi bilen ama dokunmayan bir hayalet."' },
       ],
       onEnter: () => {
         GameState.set('quests.activeRoute', 'cuck');
         GameState.setFlag('routeChosen', true);
         StatSystem.add('player', 'cuck', 8, { notify: false });
+        StatSystem.add('wife', 'corruption', 4, { notify: false });
         QuestSystem.syncCompleted();
       },
       actions: [
@@ -517,7 +537,10 @@ const Story = (() => {
         { char: 'player', text: '"Başka birini düşünüyor. Ve ben... cevap verdim."' },
         { char: 'player', text: '"Netorase değil bu — henüz. Sadece sessiz onay."' },
       ],
-      onEnter: () => GameState.addStat('player','cuck',3),
+      onEnter: () => {
+        GameState.addStat('player','cuck',3);
+        GameState.addStat('wife','corruption',3);
+      },
       actions: [{ id: 'goto_route_handoff', label: 'Planı netleştir', icon: '📋' }]
     },
     cuck_setup_spycam: {
@@ -529,6 +552,7 @@ const Story = (() => {
       ],
       onEnter: () => {
         StatSystem.add('player', 'cuck', 5, { notify: false });
+        StatSystem.add('wife', 'corruption', 3, { notify: false });
         GameState.setFlag('knowsAboutSpyCam', true);
         QuestSystem.syncCompleted();
       },
@@ -549,12 +573,16 @@ const Story = (() => {
     // ── SISSY ROUTE ────────────────────────────────────────────────────────────
     route_sissy_intro: {
       id: 'route_sissy_intro', bg: 'bedroom', bgImg: 'assets/bg/bedroom.jpg', image: null,
-      narrator: 'Kendini yine yatak odasında buluyorsun. Gardırobunda onun kıyafetleri asılı. Hiç ses çıkarmadığın bir şeyi hep biliyordun.',
-      dialogues: [{ char: 'player', text: '"Belki işte bu. Belki her şeyin değiştiği yer burası."' }],
+      narrator: 'Kendini yine yatak odasında buluyorsun. Gardırobunda onun kıyafetleri asılı. Evans yine masada — ama sen bu kez farklı bir rol arıyorsun.',
+      dialogues: [
+        { char: 'player', text: '"Kadınlaşmak... ve onu yine kaybetmek. Sissy cuckold — izleyen ama erkek olmayan."' },
+        { char: 'player', text: '"Belki Evans bunu da fark eder. Belki o da bunu ister."' },
+      ],
       onEnter: () => {
         GameState.set('quests.activeRoute', 'sissy');
         GameState.setFlag('routeChosen', true);
         StatSystem.add('player', 'sissy', 8, { notify: false });
+        StatSystem.add('player', 'cuck', 2, { notify: false });
         QuestSystem.syncCompleted();
       },
       actions: [
@@ -696,6 +724,7 @@ const Story = (() => {
       onEnter: () => {
         GameState.setFlag('day3_morning_accepted', true);
         GameState.addStat('player', 'cuck', 3);
+        StatSystem.add('wife', 'corruption', 2, { notify: false });
       },
       actions: [{ id: 'goto_day3_closing', label: 'Gün başlıyor', icon: '▶' }],
     },
@@ -712,11 +741,14 @@ const Story = (() => {
     },
     day3_closing: {
       id: 'day3_closing', bg: 'street', bgImg: 'assets/bg/street.jpg', image: null,
-      narrator: 'Çarşamba günü başladı. Borç hâlâ orada; eş şu an evde değil. Harita, görevler ve istatistikler senin — ama hikâye durmuyor.',
+      narrator: 'Çarşamba günü başladı. Borç hâlâ orada; eş şu an evde değil.',
       dialogues: [
-        { char: 'player', text: '"Önce görevler, sonra gece olayları. Para ve ilişki aynı anda — ikisini de ihmal edemem."' },
-        { char: 'player', text: '"Bugün net hedefim var. Görev rehberine bakacağım."' },
+        { char: 'player', text: '"Perde 1 bitti: şüphe. Perde 2: kanıt topla — telefon, otel, ofis."' },
       ],
+      onEnter: () => {
+        const r = GameState.get('quests.activeRoute');
+        if (r === 'cuck') StatSystem.add('wife', 'corruption', 2, { notify: false });
+      },
       actions: [{ id: 'day3_end_story', label: 'Haritayı aç — oyna', icon: '🗺' }],
     },
 
@@ -763,7 +795,34 @@ const Story = (() => {
         { char: 'player', text: '"Şimdilik: görev, para, uyku — sırayla."' },
       ],
       onEnter: () => GameState.setFlag('day4_evening_note', true),
-      actions: [{ id: 'day4_phone_end', label: 'Haritayı kullan', icon: '🗺' }],
+      actions: [
+        { id: 'day4_evening_pov', label: '👁 Geceyi eşinin gözünden hayal et', icon: '👁' },
+        { id: 'day4_phone_end', label: 'Haritayı kullan', icon: '🗺' },
+      ],
+    },
+
+    day4_afternoon_office: {
+      id: 'day4_afternoon_office', bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+      narrator: 'Perşembe öğleden sonra. Kantin sırasında Mesut fısıldıyor — sesi titriyor.',
+      dialogues: [
+        { char: 'colleague', text: '"Evans\'la «resmi» öğle yemeği dediler. Elif\'i gördüm — patron odasına girdi."' },
+        { char: 'player', text: '"Kapı kilitli miydi?"' },
+        { char: 'colleague', text: '"Evet. Sen bilirsin, Can."' },
+        { char: 'player', text: '(NTR Office tarzı: önce dedikodu, sonra POV — yozlaşmaya göre derinleşir.)' },
+      ],
+      onEnter: () => LocationEngine.setPlayerLocation('office_cafeteria'),
+      actions: [
+        { id: 'day4_afternoon_pov', label: '👁 O anı eşinin gözünden düşün', icon: '👁' },
+        { id: 'day4_afternoon_skip', label: 'Duymak istemiyorum — masana dön', icon: '↩' },
+      ],
+    },
+    day4_afternoon_after: {
+      id: 'day4_afternoon_after', bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+      narrator: 'Masana döndün. Ekran açık — ama hiçbir şey yazmıyorsun.',
+      dialogues: [
+        { char: 'player', text: '"Akşam telefonu bekliyor. Önce işi bitir."' },
+      ],
+      actions: [{ id: 'day4_afternoon_end', label: 'Devam et', icon: '↩' }],
     },
 
     day4_morning_note: {
@@ -803,6 +862,29 @@ const Story = (() => {
         LocationEngine.setPlayerLocation('office_desk');
       },
       actions: [{ id: 'day5_office_end', label: 'Masana dön', icon: '↩' }],
+    },
+
+    day5_lunch_witness: {
+      id: 'day5_lunch_witness', bg: 'office', bgImg: 'assets/bg/office.jpg',
+      image: 'assets/chars/sarah_suspicious.jpg',
+      narrator: 'Cuma öğle. Kantinde tabaklar çınlıyor — Evans seni çağırmadan önce Mesut yanına oturuyor.',
+      dialogues: [
+        { char: 'colleague', text: '"Dün gece eşin geç kaldı dedin. Bugün öğle Evans\'la yine birlikteydiler."' },
+        { char: 'player', text: '"Nerede?"' },
+        { char: 'colleague', text: '"5. Cadde İtalyan — cam kenarı. El sallamadılar ama... yakındılar."' },
+        { char: 'player', text: '(Yarın çatı katı randevusu var. Bugün kanıt topluyorsun.)' },
+      ],
+      onEnter: () => LocationEngine.setPlayerLocation('office_cafeteria'),
+      actions: [
+        { id: 'day5_lunch_pov', label: '👁 Öğle yemeğini eşinin gözünden gör', icon: '👁' },
+        { id: 'day5_lunch_skip', label: 'Konuyu kapat', icon: '↩' },
+      ],
+    },
+    day5_lunch_after: {
+      id: 'day5_lunch_after', bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+      narrator: 'Öğle arası bitti. Evans koridorda — göz göze gelmiyorsunuz.',
+      dialogues: [{ char: 'player', text: '"Akşam evde yüzleşme var. Önce burada hayatta kal."' }],
+      actions: [{ id: 'day5_lunch_end', label: 'Masana dön', icon: '↩' }],
     },
 
     day5_evening_home: {
@@ -908,7 +990,25 @@ const Story = (() => {
         GameState.addStat('wife', 'horniness', 3);
         LocationEngine.setPlayerLocation('office_cafeteria');
       },
-      actions: [{ id: 'goto_day6_closing', label: 'Sessizce çekil', icon: '↩' }],
+      actions: [
+        { id: 'goto_day6_rooftop_pov_bridge', label: '👁 Eş perspektifine geç (flashback)', icon: '👁' },
+        { id: 'goto_day6_closing', label: 'Sessizce çekil', icon: '↩' },
+      ],
+    },
+    day6_rooftop_pov_bridge: {
+      id: 'day6_rooftop_pov_bridge', bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
+      narrator: 'Cam bölmeye bakarken bir anlık boşluk — onun gözünden.',
+      dialogues: [{ char: 'player', text: '(Zaman duruyor gibi. Bir an onun bedenindesin.)' }],
+      actions: [{ id: 'day6_pov_start', label: 'POV başlasın', icon: '▶' }],
+    },
+    day6_rooftop_cuck_after: {
+      id: 'day6_rooftop_cuck_after', bg: 'office', bgImg: 'assets/bg/office.jpg',
+      image: 'assets/chars/sarah_happy.jpg',
+      narrator: '— Koca perspektifi — Flashback bitti. Hâlâ koridordasın.',
+      dialogues: [
+        { char: 'player', text: '(Az önce onun gözünden gördün. Şimdi yine sensin — nefessiz.)' },
+      ],
+      actions: [{ id: 'goto_day6_closing', label: 'Ofisten çık', icon: '🚪' }],
     },
     day6_rooftop_sissy: {
       id: 'day6_rooftop_sissy', bg: 'office', bgImg: 'assets/bg/office.jpg', image: null,
@@ -964,10 +1064,7 @@ const Story = (() => {
       id: 'day7_debt_fight', bg: 'study', bgImg: 'assets/bg/study.jpg', image: null,
       narrator: 'Telefonda kısa bir ses: «Bay Evans pazartesi görüşür. Getirin ne istediğini.»',
       dialogues: [{ char: 'player', text: '"Pazartesi. Son şans."' }],
-      onEnter: () => {
-        GameState.addStat('player', 'alpha', 3);
-        GameState.setFlag('evt_done_day7_debt', true);
-      },
+      onEnter: () => GameState.setFlag('day7_debt_fought', true),
       actions: [{ id: 'day7_debt_end', label: 'Tamam', icon: '↩' }],
     },
     day7_debt_hide: {
@@ -976,12 +1073,13 @@ const Story = (() => {
       dialogues: [
         { char: 'player', text: '"Belki Evans bir teklif yapar. Para değil — izin. Sandalye."' },
         { char: 'player', text: '(Netorase: rızalı. Netorare: zorla. Hangisine daha yakınsın?)' },
+        { char: 'player', text: '(Gece Evans geldiğini hissediyorsun — salon kapısı, fısıltılar.)' },
       ],
-      onEnter: () => {
-        GameState.addStat('player', 'cuck', 2);
-        GameState.setFlag('evt_done_day7_debt', true);
-      },
-      actions: [{ id: 'day7_debt_end', label: 'Tamam', icon: '↩' }],
+      onEnter: () => GameState.setFlag('day7_debt_fought', false),
+      actions: [
+        { id: 'day7_debt_pov', label: 'Gece ziyaretini eşinin gözünden hatırla', icon: '👁' },
+        { id: 'day7_debt_end', label: 'Hatırlamak istemiyorum', icon: '↩' },
+      ],
     },
   };
 
@@ -996,17 +1094,21 @@ const Story = (() => {
 
     if (scene.onEnter) scene.onEnter();
 
+    const enriched = typeof StoryHelpers !== 'undefined'
+      ? StoryHelpers.enrich(scene)
+      : scene;
+
     if (scene.type === 'fullscreen') {
       UIRenderer.showFullscreen(scene.html);
       return;
     }
 
     UIRenderer.showScene({
-      bg: scene.bg, bgImg: scene.bgImg,
-      image: scene.image,
-      narrator: scene.narrator,
-      dialogues: scene.dialogues || [],
-      actions: (scene.actions || []).map(a => ({
+      bg: enriched.bg, bgImg: enriched.bgImg,
+      image: enriched.image,
+      narrator: enriched.narrator,
+      dialogues: enriched.dialogues || [],
+      actions: (enriched.actions || scene.actions || []).map(a => ({
         ...a,
         onClick: () => handleAction(a.id)
       }))
@@ -1093,6 +1195,81 @@ const Story = (() => {
       UIRenderer.notify('Hikâye', 'Bu seçenek henüz bağlanmadı. Görev rehberine bak veya «Hikâye devam» kullan.');
       return false;
     }
+    if (actionId === 'day6_pov_start') {
+      if (typeof WifePovEngine !== 'undefined') {
+        WifePovEngine.play('rooftop', {
+          bg: 'office',
+          onReturn: () => play('day6_rooftop_cuck_after'),
+        });
+      } else {
+        play('day6_rooftop_cuck_after');
+      }
+      return true;
+    }
+
+    if (actionId === 'day4_evening_pov') {
+      if (typeof WifePovEngine !== 'undefined' && StatSystem.get('wife', 'corruption') >= 22) {
+        WifePovEngine.play('bar', {
+          bg: 'bar',
+          bgImg: 'assets/bg/bar.jpg',
+          onReturn: () => handleAction('day4_phone_end'),
+        });
+      } else {
+        UIRenderer.notify('POV kilitli', 'Eş yozlaşması 22+ olunca hayal POV açılır.');
+      }
+      return true;
+    }
+
+    if (actionId === 'day4_afternoon_pov') {
+      if (typeof WifePovEngine !== 'undefined' && StatSystem.get('wife', 'corruption') >= 22) {
+        WifePovEngine.play('office_door', {
+          bg: 'office',
+          onReturn: () => play('day4_afternoon_after'),
+        });
+      } else {
+        UIRenderer.notify('POV kilitli', 'Eş yozlaşması 22+ olunca ofis POV açılır.');
+        play('day4_afternoon_after');
+      }
+      return true;
+    }
+
+    if (actionId === 'day4_afternoon_skip') {
+      play('day4_afternoon_after');
+      return true;
+    }
+
+    if (actionId === 'day4_afternoon_end') {
+      GameState.setFlag('day4_afternoon_done', true);
+      if (typeof StoryProgression !== 'undefined') StoryProgression.clearResume();
+      UIRenderer.renderLocation(LocationEngine.current(), { force: true });
+      return true;
+    }
+
+    if (actionId === 'day5_lunch_pov') {
+      if (typeof WifePovEngine !== 'undefined' && StatSystem.get('wife', 'corruption') >= 22) {
+        WifePovEngine.play('hotel', {
+          bg: 'living',
+          onReturn: () => play('day5_lunch_after'),
+        });
+      } else {
+        UIRenderer.notify('POV kilitli', 'Eş yozlaşması 22+ olunca öğle POV açılır.');
+        play('day5_lunch_after');
+      }
+      return true;
+    }
+
+    if (actionId === 'day5_lunch_skip') {
+      play('day5_lunch_after');
+      return true;
+    }
+
+    if (actionId === 'day5_lunch_end') {
+      GameState.setFlag('day5_lunch_done', true);
+      if (typeof StoryProgression !== 'undefined') StoryProgression.clearResume();
+      UIRenderer.renderLocation(LocationEngine.current(), { force: true });
+      return true;
+    }
+
     if (actionId === 'day3_end_story') {
       GameState.setFlag('day3_hub_done', true);
       if (typeof StoryProgression !== 'undefined') {
@@ -1113,6 +1290,7 @@ const Story = (() => {
     }
 
     if (actionId === 'day4_end_note') {
+      GameState.setFlag('day4_morning_done', true);
       StoryProgression.clearResume();
       UIRenderer.renderLocation(LocationEngine.current(), { force: true });
       UIRenderer.notify('Bölüm 4', 'Yeni gün. Borç zarfı, ofis dedikodusu ve akşam mesajı tetiklenebilir.');
@@ -1174,7 +1352,32 @@ const Story = (() => {
       return true;
     }
 
+    if (actionId === 'day7_debt_pov') {
+      const c = StatSystem.get('wife', 'corruption');
+      if (typeof WifePovEngine !== 'undefined' && c >= 22) {
+        WifePovEngine.play('debt_payment', {
+          bg: 'living',
+          bgImg: 'assets/bg/living.jpg',
+          onReturn: () => {
+            GameState.addStat('player', 'cuck', 3);
+            handleAction('day7_debt_end');
+          },
+        });
+      } else {
+        UIRenderer.notify('POV kilitli', 'Eş yozlaşması 22+ olunca gece ziyareti POV açılır.');
+      }
+      return true;
+    }
+
     if (actionId === 'day7_debt_end') {
+      if (!GameState.getFlag('evt_done_day7_debt')) {
+        if (GameState.getFlag('day7_debt_fought')) {
+          GameState.addStat('player', 'alpha', 3);
+        } else {
+          GameState.addStat('player', 'cuck', 2);
+        }
+        GameState.setFlag('evt_done_day7_debt', true);
+      }
       if (typeof StoryProgression !== 'undefined') StoryProgression.clearResume();
       UIRenderer.renderLocation(LocationEngine.current(), { force: true });
       return true;

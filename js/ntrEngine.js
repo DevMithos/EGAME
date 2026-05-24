@@ -35,8 +35,8 @@ const NtrEngine = (() => {
       icon: '👂',
       locations: ['bedroom', 'living', 'study'],
       hour: (h) => h >= 21 || h < 3,
-      needs: () => isCuckRoute() && corr() >= 28 && GameState.getFlag('day1Done'),
-      warn: 'Evde gece: üst kattan sesler. Oral ve eş POV seks sahnesi.',
+      needs: () => isCuckRoute() && corr() >= 20 && GameState.getFlag('day1Done'),
+      warn: 'Evde gece: üst kattan sesler. Eş perspektifi (yozlaşmaya göre elle / oral / seks).',
     },
     {
       id: 'phone',
@@ -46,7 +46,7 @@ const NtrEngine = (() => {
       icon: '📱',
       locations: ['bedroom', 'living'],
       hour: (h) => h >= 18 && h < 24,
-      needs: () => isCuckRoute() && corr() >= 35
+      needs: () => isCuckRoute() && corr() >= 28
         && (GameState.getFlag('ntr_boss_door_done') || GameState.getFlag('foundPhoneMessages')),
       warn: 'Canlı konum + Evans mesajı. Aldatma ipuçları.',
     },
@@ -58,7 +58,7 @@ const NtrEngine = (() => {
       icon: '🚻',
       locations: ['office_elevator', 'office_cafeteria'],
       hour: (h) => h >= 12 && h < 17,
-      needs: () => isCuckRoute() && corr() >= 38 && GameState.getFlag('ntr_boss_door_done'),
+      needs: () => isCuckRoute() && corr() >= 32 && GameState.getFlag('ntr_boss_door_done'),
       warn: 'Ofiste gizlice dinleme. Patron + sekreter (eş) sahnesi.',
     },
     {
@@ -83,7 +83,7 @@ const NtrEngine = (() => {
       locations: ['bar_counter', 'bar_lounge'],
       hour: (h) => h >= 19 && h < 23,
       needs: () => isCuckRoute() && corr() >= 45 && GameState.getFlag('ntr_phone_ping_done'),
-      warn: 'Bar dedikodusu + kısa flashback.',
+      warn: 'Bar dedikodusu + eş POV flashback (yozlaşmaya göre).',
     },
     {
       id: 'hotel',
@@ -199,56 +199,58 @@ const NtrEngine = (() => {
       start: () => {
         GameState.set('wife.location', 'bedroom');
         showVn({
-          narrator: 'Üst kattan ritmik ses. Deri gıcırtısı — kapı aralık. NTR Office\'teki gibi: «porno» sanmak istiyorsun.',
+          narrator: 'Üst kattan ritmik ses. Deri gıcırtısı — kapı aralık. Henüz ne olduğunu bilmiyorsun.',
           dialogues: [
             { char: 'player', text: `"${wifeName()} yukarıda. Kim var?"` },
-            { char: 'player', text: '(Netorare Princess\'te koca kapıda kalır — sen de öyle misin?)' },
+            { char: 'player', text: '(NTR oyunlarında koca merdivende kalır — önce duyar, sonra öğrenir.)' },
           ],
-          actions: [{ id: 'ntr_door_2', label: 'Kapıya yaklaş', icon: '👂' }],
+          actions: [{ id: 'ntr_door_2', label: 'Merdiveni tırman', icon: '👂' }],
         });
       },
       steps: {
         ntr_door_2: () => showVn({
-          narrator: 'Sesler netleşiyor — TV değil. Boğuk inleme, yatak gıcırtısı.',
+          narrator: 'Sesler netleşiyor — TV değil. Boğuk nefes, yatak gıcırtısı.',
           dialogues: [
             { char: 'player', text: '"...porno izliyor herhalde. Öyle olsun istiyorum."' },
-            { char: 'boss', text: '"Ağzını kullan... evet. Daha derin."' },
+            { char: 'boss', text: '(Boğuk.) "...evet... durma..."' },
             { char: 'wife', text: '(Boğuk.) "Mm— Richard..."' },
           ],
-          actions: [{ id: 'ntr_door_3', label: 'Daha yakın', icon: '😨' }],
+          actions: [{ id: 'ntr_door_3', label: 'Kapıya yaklaş', icon: '😨' }],
         }),
         ntr_door_3: () => showVn({
           image: IMG.wife,
-          narrator: 'Kapı aralığı: Evans. Eşin dizlerinin arasında. Gözleri kapalı — seni düşünmüyor.',
+          narrator: 'Kapı aralığı: Evans ve eşin. Ne yaptıklarını tam göremiyorsun — ama tahmin edebiliyorsun.',
           dialogues: [
-            { char: 'wife', text: '"Richard... o duyar..."' },
-            { char: 'boss', text: '"Duymaz. Zaten duysa ne — izler."' },
-            { char: 'player', text: '(Kalbin çarpıyor. Duymak mı, izlemek mi?)' },
+            { char: 'player', text: `(Yozlaşma ${Math.round(corr())}% — eşinin gözünden görmek için bir anlık geçiş.)` },
+            { char: 'player', text: '(Kalbin çarpıyor. İzlemek mi, geri çekilmek mi?)' },
           ],
           actions: [
-            { id: 'ntr_door_watch', label: 'İzle', icon: '👁' },
-            { id: 'ntr_door_leave', label: 'Geri çekil', icon: '↩' },
+            { id: 'ntr_door_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '👁' },
+            { id: 'ntr_door_leave', label: 'Geri çekil — duymak yetti', icon: '↩' },
           ],
         }),
-        ntr_door_watch: () => showVn({
-          image: IMG.wifeHappy,
-          narrator: `— ${wifeName()} POV — Erina tarzı: başkasının üstünde değilsin; onun ağzındasın.`,
-          dialogues: [
-            { char: 'wife', text: '(Ağzın dolu. Can aşağıda olabilir — bu düşünce seni ıslatıyor.)' },
-            { char: 'boss', text: '"İyi kız. Kocan hiç böyle kullanmıyor, değil mi?"' },
-            { char: 'wife', text: '(Cevap veremiyorsun. Sadece daha derin alıyorsun.)' },
-          ],
-          actions: [{ id: 'ntr_door_sex', label: 'Yatağa geçiyorlar', icon: '▶' }],
-        }),
-        ntr_door_sex: () => showVn({
+        ntr_door_enter_pov: () => {
+          if (typeof WifePovEngine === 'undefined') {
+            CHAINS.door.steps.ntr_door_mc_after();
+            return;
+          }
+          WifePovEngine.play('home_door', {
+            bg: 'bedroom',
+            onReturn: () => CHAINS.door.steps.ntr_door_mc_after(),
+          });
+        },
+        ntr_door_mc_after: () => showVn({
           image: IMG.wife,
-          narrator: 'Yatak gıcırdıyor. Her itişte utanç eriyor — yerine başka bir şey geliyor.',
+          narrator: '— Koca perspektifi — POV bitti. Hâlâ kapıdasın. İçeriden sesler devam ediyor.',
           dialogues: [
-            { char: 'wife', text: '"Kocan bilmeyecek... ah! Richard—"' },
-            { char: 'boss', text: '"Bilirse de geç. Borcun bedeli bu."' },
-            { char: 'player', text: '(Kapıda donmuşsun. İzleyemiyorsun — sadece duyuyorsun.)' },
+            { char: 'player', text: '(Az önce onun gözünden gördün. Şimdi yine sensin — donmuş, nefessiz.)' },
+            { char: 'wife', text: '(İçeriden.) "...Richard... yavaş..."' },
+            { char: 'boss', text: '"Duymaz. Zaten duysa ne — izler."' },
           ],
-          actions: [{ id: 'ntr_door_end', label: 'Kapıdaki Can', icon: '💔' }],
+          actions: [
+            { id: 'ntr_door_end', label: 'Orada kal — dinlemeye devam', icon: '💔' },
+            { id: 'ntr_door_end_soft', label: 'Sessizce in — uyku numarası', icon: '🌙' },
+          ],
         }),
         ntr_door_leave: () => showVn({
           narrator: 'Geri çekildin. Görmeden bile yeter — zihnin görüyor.',
@@ -258,12 +260,12 @@ const NtrEngine = (() => {
           actions: [{ id: 'ntr_door_end_soft', label: 'Geceyi bitir', icon: '🌙' }],
         }),
         ntr_door_end: () => finishEvent('door', {
-          watched: true, cuck: 14, corruption: 12, horniness: 6, secrecy: 8,
+          watched: true, cuck: 14, corruption: 6, horniness: 6, secrecy: 8,
           extraFlags: ['foundPhoneMessages', 'ntr_watched_full'],
-          msg: 'Kapı sahnesi — tam izleme.',
+          msg: 'Kapı sahnesi — eş POV + tam dinleme.',
         }),
         ntr_door_end_soft: () => finishEvent('door', {
-          cuck: 8, corruption: 6, msg: 'Sesleri duydun, uzaklaştın.',
+          cuck: 8, corruption: 4, msg: 'Sesleri duydun, uzaklaştın.',
         }),
       },
     },
@@ -327,17 +329,24 @@ const NtrEngine = (() => {
           dialogues: [
             { char: 'player', text: '(Ofisteki ilk NTR. Nefesini tutuyorsun.)' },
           ],
-          actions: [{ id: 'ntr_office_pov', label: `${wifeName()} POV`, icon: '▶' }],
+          actions: [{ id: 'ntr_office_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '▶' }],
         }),
-        ntr_office_pov: () => showVn({
-          image: IMG.wifeHappy,
-          narrator: `— ${wifeName()} — soğuk fayans, sıcak nefes. Ofis tuvaleti — NTR Office klasiği.`,
+        ntr_office_enter_pov: () => {
+          if (typeof WifePovEngine !== 'undefined') {
+            WifePovEngine.play('office_restroom', {
+              bg: 'office',
+              onReturn: () => CHAINS.office_restroom.steps.ntr_office_mc_after(),
+            });
+          } else {
+            CHAINS.office_restroom.steps.ntr_office_mc_after();
+          }
+        },
+        ntr_office_mc_after: () => showVn({
+          narrator: '— Koca perspektifi — Kabin kapısı kapanıyor. Koridorda yalnızsın.',
           dialogues: [
-            { char: 'wife', text: '(Can koridorda olabilir diye düşünüyorsun — heyecanlanıyorsun.)' },
-            { char: 'boss', text: '"İş saati. Kimse gelmez. Ağzını aç."' },
-            { char: 'wife', text: '(Utanç geçti. Sadece itaat kaldı.)' },
+            { char: 'player', text: '(Az önce onun gözünden gördün. Şimdi sadece yankı var.)' },
           ],
-          actions: [{ id: 'ntr_office_end', label: 'Sahneyi bitir', icon: '✓' }],
+          actions: [{ id: 'ntr_office_end', label: 'Uzaklaş', icon: '✓' }],
         }),
         ntr_office_walk: () => finishEvent('office_restroom', {
           cuck: 5, corruption: 4, msg: 'Sesleri duydun, bakmadın.',
@@ -365,11 +374,26 @@ const NtrEngine = (() => {
       steps: {
         ntr_cam_watch: () => showVn({
           image: IMG.wife,
-          narrator: 'Kanepe. Kravat çözülüyor. Kayıt simgesi yanıp sönüyor — sen tanık değilsin, izleyicisin.',
+          narrator: 'Kanepe. Kravat çözülüyor. Kayıt simgesi yanıp sönüyor.',
           dialogues: [
-            { char: 'wife', text: '(POV) "Kamera var mı?" — "Hayır, eminim."' },
-            { char: 'boss', text: '"Kocan ofiste. Sen buradasın. Başla."' },
-            { char: 'player', text: '(Var. Ve sen izliyorsun. NTR Sim\'deki gibi — kapatmak elimde değil.)' },
+            { char: 'player', text: '(Telefondan izliyorsun — bir an eşinin gözüne geçebilirsin.)' },
+          ],
+          actions: [{ id: 'ntr_cam_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '▶' }],
+        }),
+        ntr_cam_enter_pov: () => {
+          if (typeof WifePovEngine !== 'undefined') {
+            WifePovEngine.play('cam_live', {
+              bg: 'living',
+              onReturn: () => CHAINS.cam_live.steps.ntr_cam_mc_after(),
+            });
+          } else {
+            CHAINS.cam_live.steps.ntr_cam_mc_after();
+          }
+        },
+        ntr_cam_mc_after: () => showVn({
+          narrator: '— Koca perspektifi — Ekranda hareket devam ediyor. Sen tanık değilsin, izleyicisin.',
+          dialogues: [
+            { char: 'player', text: '(POV bitti. Kayıt hâlâ açık. Kapatmak elimde — ama kapatmıyorsun.)' },
           ],
           actions: [{ id: 'ntr_cam_end', label: 'Kaydı durdur', icon: '⏹' }],
         }),
@@ -401,15 +425,40 @@ const NtrEngine = (() => {
       steps: {
         ntr_bar_ask: () => showVn({
           image: IMG.wifeHappy,
-          narrator: 'Flashback — loş ışık, Evans\'ın eli belinde.',
+          narrator: 'Flashback — loş ışık, Evans\'ın eli belinde. Zihnin sahneyi tamamlıyor.',
           dialogues: [
             { char: 'wife', text: '(Anı) "Burada olmamalıyız..." — "O zaman gitme."' },
+            { char: 'player', text: `(Yozlaşma ${Math.round(corr())}% — eşinin gözünden görebilirsin.)` },
+          ],
+          actions: [
+            { id: 'ntr_bar_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '👁' },
+            { id: 'ntr_bar_end', label: 'Flashback\'te kal — iç', icon: '🥃' },
+          ],
+        }),
+        ntr_bar_enter_pov: () => {
+          if (typeof WifePovEngine !== 'undefined') {
+            WifePovEngine.play('bar', {
+              bg: 'bar',
+              bgImg: 'assets/bg/bar.jpg',
+              onReturn: () => CHAINS.bar.steps.ntr_bar_mc_after(),
+            });
+          } else {
+            CHAINS.bar.steps.ntr_bar_mc_after();
+          }
+        },
+        ntr_bar_mc_after: () => showVn({
+          image: IMG.wifeHappy,
+          narrator: '— Koca perspektifi — Barda hâlâ oturuyorsun. Barmen uzakta.',
+          dialogues: [
+            { char: 'player', text: '(Onun gözünden gördün. İçki acı — ama devam ediyorsun.)' },
+            { char: 'colleague', text: '"Başka bir şey?"' },
           ],
           actions: [{ id: 'ntr_bar_end', label: 'Barda kal, iç', icon: '🥃' }],
         }),
         ntr_bar_leave: () => finishEvent('bar', { cuck: 6, corruption: 5, msg: 'Dedikodu kulağında.' }),
         ntr_bar_end: () => finishEvent('bar', {
-          cuck: 11, corruption: 9, msg: 'Bar dedikodusu + flashback.',
+          cuck: 13, corruption: 10, horniness: 6,
+          msg: 'Bar dedikodusu + eş POV flashback.',
         }),
       },
     },
@@ -432,19 +481,26 @@ const NtrEngine = (() => {
             { char: 'boss', text: '"Öğrenirse de geç olur."' },
           ],
           actions: [
-            { id: 'ntr_hotel_pov', label: `${wifeName()} POV — devam`, icon: '▶' },
-            { id: 'ntr_hotel_run', label: 'Kaç', icon: '🏃' },
+            { id: 'ntr_hotel_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '▶' },
+            { id: 'ntr_hotel_run', label: 'Kaç — bakma', icon: '🏃' },
           ],
         }),
-        ntr_hotel_pov: () => showVn({
-          image: IMG.wifeHappy,
-          narrator: `— ${wifeName()} — otel yatağı, başkasının çarşafı. Borç eriyor; sen eriyorsun.`,
+        ntr_hotel_enter_pov: () => {
+          if (typeof WifePovEngine !== 'undefined') {
+            WifePovEngine.play('hotel', {
+              bg: 'living',
+              onReturn: () => CHAINS.hotel.steps.ntr_hotel_mc_after(),
+            });
+          } else {
+            CHAINS.hotel.steps.ntr_hotel_mc_after();
+          }
+        },
+        ntr_hotel_mc_after: () => showVn({
+          narrator: '— Koca perspektifi — Koridordasın. Oda servisi tepsisi titriyor.',
           dialogues: [
-            { char: 'wife', text: '(Her itişte borç eriyor. Can\'ı düşünmeyi bıraktın.)' },
-            { char: 'boss', text: '"Yarın kocana gül. O hiçbir şey bilmeyecek."' },
-            { char: 'wife', text: '"Biliyor olabilir... artık umurumda değil."' },
+            { char: 'player', text: '(Onun gözünden gördün. Şimdi yine sensin — dizlerin titriyor.)' },
           ],
-          actions: [{ id: 'ntr_hotel_end', label: 'Koridora dön', icon: '💔' }],
+          actions: [{ id: 'ntr_hotel_end', label: 'Asansöre koş', icon: '💔' }],
         }),
         ntr_hotel_run: () => finishEvent('hotel', { cuck: 7, corruption: 6, msg: 'Duydun, bakmadan kaçtın.' }),
         ntr_hotel_end: () => finishEvent('hotel', {
@@ -487,16 +543,36 @@ const NtrEngine = (() => {
           actions: [{ id: 'ntr_nrs_chair', label: 'Sandalyeye otur', icon: '🪑' }],
         }),
         ntr_nrs_chair: () => showVn({
-          image: IMG.wifeHappy,
-          narrator: `— ${wifeName()} POV — kocan karşıda. İlk kez seni görüyor.`,
+          image: IMG.wife,
+          narrator: 'Sandalyedesin. Evans yatakta. Eşin bornozunda — gözleri sende.',
           dialogues: [
-            { char: 'wife', text: '(Can sandalyede. Gözleri nemli — korku mu, arzu mu?)' },
-            { char: 'boss', text: '"İyi koca. Bak ama dokunma. Bu gece benim."' },
-            { char: 'wife', text: '(Bornoz düşüyor. Can\'a bakıyorsun — «Üzgünüm» demek istiyorsun, demiyorsun.)' },
+            { char: 'boss', text: '"Sandalye. Otur. İzle."' },
+            { char: 'wife', text: `"${wifeName()}... sen mi istedin bunu?"` },
+            { char: 'player', text: '"Evans istedi. Ben... kabul ettim."' },
+          ],
+          actions: [{ id: 'ntr_nrs_enter_pov', label: `${wifeName()} perspektifine geç`, icon: '👁' }],
+        }),
+        ntr_nrs_enter_pov: () => {
+          if (typeof WifePovEngine !== 'undefined') {
+            WifePovEngine.play('netorase', {
+              bg: 'bedroom',
+              onReturn: () => CHAINS.netorase.steps.ntr_nrs_mc_after(),
+            });
+          } else {
+            CHAINS.netorase.steps.ntr_nrs_mc_after();
+          }
+        },
+        ntr_nrs_mc_after: () => showVn({
+          image: IMG.wife,
+          narrator: '— Koca perspektifi — POV bitti. Yatak gıcırdıyor. Elini kıpırdatamazsın.',
+          dialogues: [
+            { char: 'wife', text: '(İçeriden.) "Richard— ah! Can izliyor..."' },
+            { char: 'boss', text: '"Borcun taksiti bu. Her ay bir gece."' },
+            { char: 'player', text: '(Netorase: rızalı acı. İzlemek seçtin.)' },
           ],
           actions: [
-            { id: 'ntr_nrs_watch', label: 'İzle — sessiz kal', icon: '👁' },
-            { id: 'ntr_nrs_look_away', label: 'Gözlerini kaçır', icon: '😶' },
+            { id: 'ntr_nrs_watch', label: 'Gözlerini kaçırmadan izle', icon: '👁' },
+            { id: 'ntr_nrs_look_away', label: 'Duvara bak', icon: '😶' },
           ],
         }),
         ntr_nrs_look_away: () => showVn({
@@ -508,24 +584,15 @@ const NtrEngine = (() => {
           actions: [{ id: 'ntr_nrs_watch', label: 'Tekrar izle', icon: '👁' }],
         }),
         ntr_nrs_watch: () => showVn({
-          image: IMG.wife,
-          narrator: 'Yatak gıcırdıyor. Evans\'ın ritmi. Eşinin inlemesi — adın geçmiyor.',
-          dialogues: [
-            { char: 'wife', text: '"Richard— ah! Can izliyor..."' },
-            { char: 'boss', text: '"Biliyor. Borcun taksiti bu. Her ay bir gece."' },
-            { char: 'player', text: '(Elini kıpırdatamazsın. Netorase: rızalı acı.)' },
-          ],
-          actions: [{ id: 'ntr_nrs_climax', label: 'Sahne devam ediyor', icon: '▶' }],
-        }),
-        ntr_nrs_climax: () => showVn({
           image: IMG.wifeHappy,
-          narrator: `— ${wifeName()} — zirve. Kocanın yüzü net: ağlamak mı, boşalmak mı?`,
+          narrator: 'Sahne sona eriyor. Evans gülümsüyor — kazanmış gibi.',
           dialogues: [
-            { char: 'wife', text: '(Can\'ın gözlerinde bir şey kırıldı. Sen de kırıldın.)' },
             { char: 'boss', text: '"Güzel gece. Sandalyeyi unutma — bir dahaki sefere yine oradasın."' },
+            { char: 'player', text: '(Ayağa kalkıyorsun. Eşin seninle göz teması kurmuyor.)' },
           ],
           actions: [{ id: 'ntr_nrs_end', label: 'Odayı terk et', icon: '💔' }],
         }),
+        ntr_nrs_climax: () => CHAINS.netorase.steps.ntr_nrs_watch(),
         ntr_nrs_end: () => finishEvent('netorase', {
           cuck: 18, corruption: 12, horniness: 8, secrecy: 5,
           extraFlags: ['ntr_watched_full', 'knowsNetorase'],
