@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapalı Kapılar Arkasında — v0.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<input type="file" id="save-file-input" accept=".json" style="display:none" aria-hidden="true">
+
+<div id="main-menu-layer" class="title-screen-layer" style="display:none" aria-label="Ana menü">
+  <div class="title-screen-bg" aria-hidden="true"></div>
+  <div class="title-screen-vignette" aria-hidden="true"></div>
+  <div class="title-screen-card main-menu-card">
+    <p class="title-eyebrow">Yetişkin hikâye · v0.1</p>
+    <h1 class="title-logo">KAPALI<br><span class="title-logo-line">KAPILAR</span><span class="title-logo-accent">ARKASINDA</span></h1>
+    <p class="title-tagline">Bazı kapılar hiç açılmamalı.</p>
+    <div class="title-divider" aria-hidden="true"></div>
+    <nav class="title-menu">
+      <button type="button" id="menu-continue" class="title-btn title-btn-continue">
+        <span class="title-btn-icon">▶</span><span>Devam Et</span>
+      </button>
+      <button type="button" id="menu-new-game" class="title-btn title-btn-primary">
+        <span class="title-btn-icon">✦</span><span>Yeni Oyun</span>
+      </button>
+      <button type="button" id="menu-load" class="title-btn title-btn-secondary">
+        <span class="title-btn-icon">📂</span><span>Kayıt Yükle</span>
+      </button>
+    </nav>
+    <p class="title-foot">İlerleme bu tarayıcıda saklanır · .json dosyası yükleyebilirsiniz</p>
+  </div>
+</div>
+
+<div id="game-root">
+  <div id="bg-layer"></div>
+
+  <!-- Fullscreen overlay -->
+  <div id="fullscreen-layer" style="display:none"></div>
+
+  <!-- ── LEFT PANEL ── -->
+  <div id="left-panel">
+    <div class="version-tag">v.0.1</div>
+    <div class="ft-section-label">Hızlı Seyahat</div>
+    <div id="ft-grid"></div>
+    <div class="left-sep"></div>
+    <button id="btn-skip" class="left-icon-btn">
+      <span class="lib-icon">▶▶</span><span class="lib-label">Zaman Atla</span>
+    </button>
+    <button id="btn-story-continue" class="left-icon-btn left-icon-btn-story" style="display:none">
+      <span class="lib-icon">📖</span><span class="lib-label">Hikâye devam</span>
+    </button>
+    <button id="btn-walkthrough" class="left-icon-btn">
+      <span class="lib-icon">📋</span><span class="lib-label">Görevler</span>
+    </button>
+    <button id="btn-inventory" class="left-icon-btn">
+      <span class="lib-icon">🎒</span><span class="lib-label">Envanter</span>
+    </button>
+    <div class="left-sep"></div>
+    <div class="game-logo">Kapalı<br>Kapılar<br><span class="logo-sub">Arkasında</span></div>
+    <div class="left-sep"></div>
+    <button id="btn-stats" class="side-btn btn-red">İSTATİSTİK</button>
+    <div id="stats-inline" style="display:none">
+      <div class="stat-inline-row"><span>💪</span><span class="sil">Güç</span><span id="si-strength" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>🧠</span><span class="sil">Zeka</span><span id="si-intel" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>👑</span><span class="sil">Alfa</span><span id="si-alpha" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>😔</span><span class="sil">Boyun Eğme</span><span id="si-cuck" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>🌸</span><span class="sil">Sissy</span><span id="si-sissy" class="siv">0</span></div>
+    </div>
+    <button id="btn-wife-stats" class="side-btn btn-pink" style="margin-top:4px">EŞ İSTAT.</button>
+    <div id="wife-stats-inline" style="display:none">
+      <div class="stat-inline-row"><span>❤</span><span class="sil">Sevgi</span><span id="si-love" class="siv">50</span></div>
+      <div class="stat-inline-row"><span>🔥</span><span class="sil">Yozlaşma</span><span id="si-corruption" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>😏</span><span class="sil">Şehvet</span><span id="si-horniness" class="siv">0</span></div>
+      <div class="stat-inline-row"><span>🤐</span><span class="sil">Gizlilik</span><span id="si-secrecy" class="siv">0</span></div>
+    </div>
+    <div class="left-sep" style="margin-top:auto"></div>
+    <div class="avatars-row">
+      <div class="av-wrap">
+        <div class="av-circle">
+          <img src="assets/chars/john_avatar.jpg" onerror="this.style.display='none'" alt="">
+        </div>
+        <div class="rel-bar-bg"><div id="rel-bar-player" class="rel-bar-fill" style="width:60%;background:#e03060"></div></div>
+      </div>
+      <div class="av-wrap">
+        <div class="av-circle">
+          <img src="assets/chars/sarah_avatar.jpg" onerror="this.style.display='none'" alt="">
+        </div>
+        <div class="rel-bar-bg"><div id="rel-bar-wife" class="rel-bar-fill" style="width:50%;background:#00bcd4"></div></div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a class="soc-btn soc-discord" href="#" target="_blank">🎮 Discord</a>
+      <a class="soc-btn soc-patreon" href="#" target="_blank">❤ Patreon</a>
+    </div>
+    <div class="bottom-btns">
+      <button id="btn-save" class="bot-btn">💾 Kaydet</button>
+      <button id="btn-restart" class="bot-btn">⏻ Yeniden</button>
+    </div>
+  </div>
+
+  <!-- ── CENTER PANEL ── -->
+  <div id="center-panel">
+    <div id="center-scroll">
+
+      <div id="chapter-ribbon" class="chapter-ribbon" aria-live="polite"></div>
+
+      <!-- Card grid (location navigation) -->
+      <div id="card-section" style="display:none">
+        <header class="card-section-header">
+          <span class="card-section-eyebrow">Seyahat</span>
+          <h2 id="card-title" class="card-section-title">NEREYE?</h2>
+          <p id="card-subtitle" class="card-section-sub"></p>
+        </header>
+        <div id="card-grid" class="card-grid"></div>
+      </div>
+
+      <!-- Scene / Dialogue (VN konuşma alanı) -->
+      <div id="scene-section" style="display:none">
+        <div id="dialog-panel" class="vn-panel">
+          <header class="vn-panel-header">
+            <span class="vn-panel-badge">Konuşma</span>
+            <span id="vn-scene-label" class="vn-panel-label"></span>
+          </header>
+          <div class="vn-stage">
+            <div id="vn-photo-wrap" class="vn-photo-wrap" hidden>
+              <img id="scene-photo" class="vn-photo" src="" alt="">
+            </div>
+            <div id="dialog-scroll" class="vn-dialog-scroll">
+              <div id="dialog-area" class="vn-dialog-area"></div>
+            </div>
+          </div>
+          <footer class="vn-choices-footer">
+            <span class="vn-choices-title">Ne yapacaksın?</span>
+            <div id="action-row" class="vn-choices-grid"></div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Room free-roam actions -->
+      <div id="room-section" style="display:none">
+        <header id="room-panel-head" class="room-panel-head">
+          <span class="room-panel-badge">Konum</span>
+          <span id="room-panel-title" class="room-panel-title"></span>
+        </header>
+        <div id="room-actions" class="action-cards-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div id="right-panel">
+    <div class="r-title"><span>Kapalı</span><span>Kapılar</span><span style="font-size:12px;letter-spacing:.12em">Arkasında</span></div>
+    <div class="r-divider"></div>
+    <div id="hud-day">Pazartesi</div>
+    <div id="hud-time">08:00</div>
+    <div class="r-divider"></div>
+    <div class="r-stat-row"><span>💰</span><span id="hud-money" class="sv-money">$0</span></div>
+    <div class="r-stat-row"><span>⚡</span><span id="hud-energy" class="sv-energy">100%</span></div>
+    <div class="r-stat-row"><span>😔</span><span id="hud-cuck" class="sv-cuck" title="Boyun Eğme">0</span></div>
+    <div class="r-stat-row"><span>💋</span><span id="hud-slut" class="sv-corrupt" title="Yozlaşma">0%</span></div>
+    <div class="r-stat-row"><span>😈</span><span id="hud-corrupt" class="sv-corrupt">0%</span></div>
+    <div id="hud-objective" class="r-objective">—</div>
+    <div id="hud-quest" class="r-quest-mini">—</div>
+    <div class="r-divider"></div>
+    <div id="hud-route" class="r-route route-none">—</div>
+    <div class="r-divider"></div>
+    <div class="r-debt-block">
+      <div class="r-debt-label">BORÇ</div>
+      <div id="hud-debt" class="r-debt-val">$500,000</div>
+    </div>
+    <div class="r-divider"></div>
+    <div id="wife-location-badge"></div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div id="wt-modal" style="display:none">
+  <div id="wt-inner">
+    <div id="wt-left">
+      <div class="wt-title">📋 Görev Rehberi</div>
+      <div id="wt-char-list"></div>
+    </div>
+    <div id="wt-right"><div id="wt-content">Bir karakter seçin.</div></div>
+    <button id="wt-close">✕</button>
+  </div>
+</div>
+
+<div id="inv-modal" style="display:none">
+  <div id="inv-inner">
+    <button id="inv-close">✕</button>
+    <div id="inv-title">🎒 Envanter <span id="inv-count" style="font-size:12px;color:#aaa">0/20</span></div>
+    <div id="inv-grid"></div>
+    <div id="inv-detail">Bir eşya seçin.</div>
+  </div>
+</div>
+
+<div id="notification-box" style="display:none">
+  <div id="notif-title"></div>
+  <div id="notif-text"></div>
+</div>
+
+<script src="js/eventBus.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/gameState.js"></script>
+<script src="js/statSystem.js"></script>
+<script src="js/economySystem.js"></script>
+<script src="js/storyProgression.js"></script>
+<script src="js/sleepSystem.js"></script>
+<script src="js/timeSystem.js"></script>
+<script src="js/locationEngine.js"></script>
+<script src="js/inventorySystem.js"></script>
+<script src="js/questSystem.js"></script>
+<script src="js/cuckQuestEngine.js"></script>
+<script src="js/alphaQuestEngine.js"></script>
+<script src="js/sissyQuestEngine.js"></script>
+<script src="js/voyeurEngine.js"></script>
+<script src="js/intimacyEngine.js"></script>
+<script src="js/ntrEngine.js"></script>
+<script src="js/questGuide.js"></script>
+<script src="js/eventEngine.js"></script>
+<script src="js/roomActions.js"></script>
+<script src="js/story.js"></script>
+<script src="js/actionRouter.js"></script>
+<script src="js/uiRenderer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
